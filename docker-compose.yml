@@ -1,0 +1,18 @@
+services:
+  api-status-tracker:
+    build: .
+    image: api-status-tracker:latest
+    container_name: api-status-tracker
+    restart: unless-stopped
+    ports:
+      - "9091:9091"
+    volumes:
+      - apitracker-data:/app/data
+    environment:
+      - PORT=9091
+      - DATA_DIR=/app/data
+      - STATIC_DIR=/app/dist
+
+volumes:
+  apitracker-data:
+    name: apitracker-data

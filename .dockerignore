@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+.git
+.gitignore
+.vscode
+.kiro
+*.log
+data
+Insomnia_2026-05-28.yaml

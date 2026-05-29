@@ -1,0 +1,4500 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: ape-backend-team
+meta:
+  id: wrk_ce8affc2f6a840d7bd132b852f12c459
+  created: 1777064492582
+  modified: 1779311545144
+  description: ""
+collection:
+  - name: Ape Services
+    meta:
+      id: fld_422d1ea45c6b4bdf8a6f700d61edc75d
+      created: 1777064528656
+      modified: 1779825850375
+      sortKey: -1777065499432
+      description: ""
+    children:
+      - name: 02 — Employment Service
+        meta:
+          id: fld_58c821deab2a4e3389596162060606b9
+          created: 1779335306826
+          modified: 1779888774537
+          sortKey: -1779338420995.5
+          description: ""
+        children:
+          - name: Job Requests (admin)
+            meta:
+              id: fld_dfdf967009d146239ae032f395c25e2a
+              created: 1779335722212
+              modified: 1779829227101
+              sortKey: -1779821666415.5
+              description: ""
+            children:
+              - url: "{{ _.emp_url }}/api/v1/job-requests?page=1&limit=10"
+                name: GET    /job-requests            – Listar solicitudes (admin, paginado)
+                meta:
+                  id: req_4d42557d37864517a920f6a32e9096d7
+                  created: 1779335437865
+                  modified: 1779394356387
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779336918066
+                method: GET
+                parameters:
+                  - name: page
+                    value: "1"
+                    description: ""
+                    disabled: false
+                  - name: limit
+                    value: "10"
+                    description: ""
+                    disabled: false
+                headers:
+                  - name: User-Agent
+                    value: insomnia/12.5.0
+                    description: ""
+                    disabled: false
+                authentication:
+                  type: oauth2
+                  grantType: password
+                  accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                    }}/protocol/openid-connect/token"
+                  clientId: "{{ _.kc_client_id }}"
+                  username: "{{ _.official_username }}"
+                  password: "{{ _.official_password }}"
+                  credentialsInBody: true
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{ _.emp_url }}/api/v1/job-requests/{{ _.jr_id }}"
+                name: GET /job-requests/{id} – Detalle solicitud (admin)
+                meta:
+                  id: req_407747d4a8cf47c0aab954702838a6e4
+                  created: 1779336821394
+                  modified: 1779394356387
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779336918016
+                method: GET
+                headers:
+                  - name: User-Agent
+                    value: insomnia/12.5.0
+                    description: ""
+                    disabled: false
+                authentication:
+                  type: oauth2
+                  grantType: password
+                  accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                    }}/protocol/openid-connect/token"
+                  clientId: "{{ _.kc_client_id }}"
+                  username: "{{ _.official_username }}"
+                  password: "{{ _.official_password }}"
+                  credentialsInBody: true
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{ _.emp_url }}/api/v1/job-requests/{{ _.jr_id }}/approve"
+                name: POST /job-requests/{id}/approve – Aprobar (submitted→approved)
+                meta:
+                  id: req_81d241327b474d819b0c8967d1ce3a9e
+                  created: 1779336872315
+                  modified: 1779457853877
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779336872315
+                method: POST
+                headers:
+                  - name: User-Agent
+                    value: insomnia/12.5.0
+                    description: ""
+                    disabled: false
+                authentication:
+                  type: oauth2
+                  grantType: password
+                  accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                    }}/protocol/openid-connect/token"
+                  clientId: "{{ _.kc_client_id }}"
+                  username: "{{ _.official_username }}"
+                  password: "{{ _.official_password }}"
+                  credentialsInBody: true
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{ _.emp_url }}/api/v1/job-requests/{{ _.jr_id_company }}/reject"
+                name: POST /job-requests/{id}/reject – Rechazar (submitted→rejected)
+                meta:
+                  id: req_cd80959f8b964869aac500c7a929a144
+                  created: 1779336917966
+                  modified: 1779457853877
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779336872215
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    { 
+                    	"reason": "Documentación incompleta" 
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: User-Agent
+                    value: insomnia/12.5.0
+                    description: ""
+                    disabled: false
+                authentication:
+                  type: oauth2
+                  grantType: password
+                  accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                    }}/protocol/openid-connect/token"
+                  clientId: "{{ _.kc_client_id }}"
+                  username: "{{ _.official_username }}"
+                  password: "{{ _.official_password }}"
+                  credentialsInBody: true
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: Candidates
+            meta:
+              id: fld_912e4c50b2b247f8aade37ca0397c9de
+              created: 1779392286149
+              modified: 1779825850375
+              sortKey: -1779821666478
+              description: ""
+            children:
+              - name: Experience
+                meta:
+                  id: fld_01754dc755d94d2683ea3d31984a9404
+                  created: 1779383289084
+                  modified: 1779826705671
+                  sortKey: -1779823586408
+                  description: Gestión de experiencia laboral del candidato - soft-delete
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/experience/{{experience_id}}"
+                    name: PATCH /candidates/me/experience/{id} – Actualizar experiencia
+                    meta:
+                      id: req_5e6aef127d6a4e54a013d414e99800c8
+                      created: 1779383289086
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289086
+                    method: PATCH
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "company_name": "Empresa S.A.",
+                          "occupation_cno": "2631",
+                          "start_date": "2022-01-01",
+                          "end_date": "2024-06-30",
+                          "current_job": false,
+                          "description": "Descripción del cargo desempeñado",
+                          "country_id": "uuid-aqui",
+                          "municipality_id": "uuid-aqui",
+                          "ciiu_sector": "J"
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/experience/{{experience_id}}"
+                    name: DELETE /candidates/me/experience/{id} – Eliminar experiencia (soft-delete)
+                    meta:
+                      id: req_93e3592ebd354cb2a41817dcd57be029
+                      created: 1779383289087
+                      modified: 1779888774538
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289087
+                    method: DELETE
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/experience"
+                    name: GET /candidates/me/experience – Listar experiencia laboral
+                    meta:
+                      id: req_edec1a1efeaa4d3e824ae119a6f7e678
+                      created: 1779719088404
+                      modified: 1779888774538
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289187
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      authorizationUrl: "{{ _.candidate_username }}"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                      tokenPrefix: Bearer
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/experience"
+                    name: POST /candidates/me/experience – Crear experiencia laboral
+                    meta:
+                      id: req_e18f511ef772465ea1dbe99176847a4d
+                      created: 1779805349047
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289287
+                    method: POST
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "competency_id": "uuid-aqui",
+                          "level": "intermediate",
+                          "years_experience": 3.5,
+                          "order": 1,
+                          "is_primary": true,
+                          "file_id": null
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                      tokenPrefix: Bearer
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Competencies
+                meta:
+                  id: fld_383502e22a1d465ab01fbcc883715383
+                  created: 1779383289084
+                  modified: 1779826705671
+                  sortKey: -1779754861997
+                  description: Gestión de competencias laborales del candidato - soft-delete
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/competencies"
+                    name: POST /candidates/me/competencies – Crear competencia
+                    meta:
+                      id: req_9e004ae2d3484305a779f9c635b0d0e3
+                      created: 1779383289087
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289087
+                    method: POST
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "competency_id": "uuid-aqui",
+                          "level": "intermediate",
+                          "years_experience": 3.5,
+                          "order": 1,
+                          "is_primary": true,
+                          "file_id": null
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/competencies"
+                    name: GET /candidates/me/competencies – Listar competencias
+                    meta:
+                      id: req_cad71eb2d5c441a4883c24fb84aa61ab
+                      created: 1779383289087
+                      modified: 1779888774538
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289087
+                    method: GET
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      authorizationUrl: "{{ _.candidate_username }}"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/competencies/{{ _.competency_id }}"
+                    name: PATCH /candidates/me/competencies/{id} – Actualizar competencia
+                    meta:
+                      id: req_28a0ca26b10d4fd3b13dd0487e60ec79
+                      created: 1779383289088
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289088
+                    method: PATCH
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "competency_id": "uuid-aqui",
+                          "level": "advanced",
+                          "years_experience": 5.0,
+                          "order": 1,
+                          "is_primary": true,
+                          "file_id": null
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/competencies/{{ _.competency_id }}"
+                    name: DELETE /candidates/me/competencies/{id} – Eliminar competencia
+                      (soft-delete)
+                    meta:
+                      id: req_2b4368485bdc4e7eaa3ad56815ee44ff
+                      created: 1779383289088
+                      modified: 1779888774537
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289088
+                    method: DELETE
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: ""
+                    name: New Socket.IO Request
+                    meta:
+                      id: socketio-req_fd05b70d90184de9a4bbab8feebd045d
+                      created: 1779824269613
+                      modified: 1779826705670
+                      description: ""
+                      sortKey: -1779824269613
+                    settings:
+                      encodeUrl: true
+                      cookies:
+                        store: true
+                        send: true
+              - name: Preferences
+                meta:
+                  id: fld_8f8d8b162b64446bba6d4399ae4aa3ae
+                  created: 1779383289085
+                  modified: 1779826705671
+                  sortKey: -1779754861897
+                  description: Preferencias laborales del candidato
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/preferences"
+                    name: GET /candidates/me/preferences – Obtener preferencias
+                    meta:
+                      id: req_01c11c006bb54ba9978127addaf7cbc1
+                      created: 1779383289088
+                      modified: 1779888774537
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289088
+                    method: GET
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/preferences"
+                    name: PUT /candidates/me/preferences – Upsert preferencias laborales
+                    meta:
+                      id: req_d2c7282ddcea469bab3e7cc3a4c0acde
+                      created: 1779383289089
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779383289089
+                    method: PUT
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "salary_min": 2000000.0,
+                          "salary_max": 4000000.0,
+                          "contract_type": "indefinite",
+                          "work_modality": "remote",
+                          "travel_available": false,
+                          "relocation_available": false,
+                          "municipality_id": "uuid-aqui"
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Profile
+                meta:
+                  id: fld_9944e04bf7c24cb2a81714b22ee8941b
+                  created: 1779405496743
+                  modified: 1779826705671
+                  sortKey: -1779823586608
+                  description: ""
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me"
+                    name: GET /candidates/me – Obtener perfil propio
+                    meta:
+                      id: req_13d96d252f3c426bbe8e20f108a590a6
+                      created: 1779405507729
+                      modified: 1779888774537
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779405507729
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Opportunities
+                meta:
+                  id: fld_833f434691cf4712a5e3891351e8b118
+                  created: 1779745347603
+                  modified: 1779826705671
+                  sortKey: -1779754861797
+                  description: ""
+                children:
+                  - url: "{{ _.emp_url
+                      }}/api/v1/candidates/me/opportunities/5a647cc9-3479-41a3-b9d9\
+                      -773017d7d1d9"
+                    name: GET /candidates/me/opportunities/{id} – Detalle oportunidad
+                    meta:
+                      id: req_29e7ccec294240e5b084ecccdde4bfd9
+                      created: 1779745367726
+                      modified: 1779888774537
+                      isPrivate: false
+                      description: >-
+                        GET /api/v1/candidates/me/opportunities/:id
+
+
+                        Reemplazá :id por el UUID de una vacante (lo obtenés del
+                        listado GET .../opportunities).
+
+
+                        Precondiciones para que devuelva datos:
+
+
+                        El token Bearer del usuario debe ser válido y
+                        corresponder a un perfil de candidato registrado en IAM.
+
+                        La vacante debe existir, estar en estado open y no estar
+                        eliminada.
+
+                        La solicitud de empleo asociada a esa vacante debe estar
+                        en estado approved.
+
+                        La empresa dueña de esa solicitud no debe estar
+                        eliminada.
+
+                        Opcionales (afectan el puntajeRelevancia, pero no
+                        bloquean la respuesta):
+
+
+                        Que el candidato tenga preferencias cargadas
+                        (salarioMinimo, salarioMaximo, tipoContrato,
+                        modalidadTrabajo, municipioId) — sin ellas el puntaje
+                        será 0.
+
+                        Que tenga experiencia laboral con cnoCodigo registrado —
+                        influye en el match de ocupación.
+
+                        yaPostulo es true si el candidato ya tiene una
+                        postulación registrada para esa vacante,
+                        independientemente del estado de la misma.
+                      sortKey: -1779745367726
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url
+                      }}/api/v1/candidates/me/opportunities/5a647cc9-3479-41a3-b9d9\
+                      -773017d7d1d9"
+                    name: GET /candidates/me/opportunities/{id} – Detalle oportunidad
+                    meta:
+                      id: req_63343a6263914138a31e60c589215993
+                      created: 1779814948591
+                      modified: 1779888774538
+                      isPrivate: false
+                      description: >-
+                        GET /api/v1/candidates/me/opportunities/:id
+
+
+                        Reemplazá :id por el UUID de una vacante (lo obtenés del
+                        listado GET .../opportunities).
+
+
+                        Precondiciones para que devuelva datos:
+
+
+                        El token Bearer del usuario debe ser válido y
+                        corresponder a un perfil de candidato registrado en IAM.
+
+                        La vacante debe existir, estar en estado open y no estar
+                        eliminada.
+
+                        La solicitud de empleo asociada a esa vacante debe estar
+                        en estado approved.
+
+                        La empresa dueña de esa solicitud no debe estar
+                        eliminada.
+
+                        Opcionales (afectan el puntajeRelevancia, pero no
+                        bloquean la respuesta):
+
+
+                        Que el candidato tenga preferencias cargadas
+                        (salarioMinimo, salarioMaximo, tipoContrato,
+                        modalidadTrabajo, municipioId) — sin ellas el puntaje
+                        será 0.
+
+                        Que tenga experiencia laboral con cnoCodigo registrado —
+                        influye en el match de ocupación.
+
+                        yaPostulo es true si el candidato ya tiene una
+                        postulación registrada para esa vacante,
+                        independientemente del estado de la misma.
+                      sortKey: -1779679833579.75
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Applications
+                meta:
+                  id: fld_a1e7c24255b84c8b966cf11309f338b6
+                  created: 1779754861497
+                  modified: 1779826705672
+                  sortKey: -1779754861697
+                  description: ""
+                children:
+                  - url: "{{ _.emp_url
+                      }}/api/v1/vacancies/2ceda8ce-28a5-4cf9-bcb3-cfa3b0ec58ce/appl\
+                      ications"
+                    name: POST /vacancies/{id}/applications – Postularse a vacante
+                    meta:
+                      id: req_ba28c9145a7c4c818dbf89f6109300a8
+                      created: 1779754869037
+                      modified: 1779888774538
+                      isPrivate: false
+                      description: >-
+                        POST /api/v1/vacancies/:id/applications
+
+
+                        Reemplazá :id por el UUID de la vacante (el mismo que
+                        devuelve GET .../opportunities).
+
+
+                        No lleva body.
+
+
+                        Precondiciones para que devuelva 201:
+
+
+                        Token Bearer válido con perfil de candidato registrado
+                        en IAM.
+
+                        La vacante debe existir, estar en estado open y no estar
+                        soft-deleted.
+
+                        El candidato debe existir y no estar eliminado en el
+                        sistema.
+
+                        El candidato no debe tener ya una postulación a esa
+                        vacante (si la tiene → 409).
+
+                        Códigos de respuesta:
+
+
+                        Código	Cuándo
+
+                        201	Postulación creada. Devuelve id, candidateId,
+                        vacancyId, status: "submitted", source
+
+                        400	UUID de vacante inválido en la URL
+
+                        401	Token ausente o expirado
+
+                        403	El token no tiene contexto de candidato
+
+                        404	Candidato o vacante no encontrados
+
+                        409	Ya existe una postulación para esa vacante
+                        (constraint UNIQUE(candidate_id, vacancy_id))
+
+                        422	La vacante existe pero no está en estado open
+
+                        La operación es completamente transaccional — si
+                        cualquier paso falla, hace rollback. El status inicial
+                        de toda postulación es siempre submitted.
+                      sortKey: -1779754869037
+                    method: POST
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Education
+                meta:
+                  id: fld_2a52ac3c6b114d6c9c9febbd1edd8644
+                  created: 1779806531267
+                  modified: 1779826705671
+                  sortKey: -1779823586508
+                  description: ""
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/education"
+                    name: GET /candidates/me/education – Listar registros educativos
+                    meta:
+                      id: req_3cf63f447ded4cd5bf4cfcc55fbfac21
+                      created: 1779806542783
+                      modified: 1779888774537
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779806545782
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                      tokenPrefix: Bearer
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/education"
+                    name: POST /candidates/me/education – Crear registro educativo
+                    meta:
+                      id: req_14385f00fab3488ab7f26db5095f4855
+                      created: 1779806557343
+                      modified: 1779914412968
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779806545882
+                    method: POST
+                    body:
+                      mimeType: application/json
+                      text: >-
+                        {
+                          "institution_id": "550e8400-e29b-41d4-a716-446655440000",
+                          "institution_name": "SENA",
+                          "level": "tecnologos",
+                          "title": "Analisis y Desarrollo de Software",
+                          "start_date": "2023-01-15",
+                          "in_progress": true,
+                          "country_id": "170b4b18-9f1b-4f5f-8d9d-1d8a7b0d8a11"
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                      tokenPrefix: Bearer
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/candidates/me/education/{{ _.education_id }}"
+                    name: DELETE — Eliminar registro educativo (soft-delete)
+                    meta:
+                      id: req_ab0937b305d44eb4b0288752d6a57998
+                      created: 1779915000002
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: Soft-delete de un registro educativo del candidato autenticado.
+                        Ownership validado via IAM. Responde 204 No Content.
+                      sortKey: -1779806545982
+                    method: DELETE
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.candidate_username }}"
+                      password: "{{ _.candidate_password }}"
+                      credentialsInBody: true
+                      tokenPrefix: Bearer
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Languages
+                meta:
+                  id: fld_c120a5d3f1bb4605a3c747c6a0784bd3
+                  created: 1779823586308
+                  modified: 1779826705670
+                  sortKey: -1779823586308
+                  description: ""
+          - name: Companies
+            meta:
+              id: fld_8760ae1f14954f8697023c8ae373fbc9
+              created: 1779821666278
+              modified: 1779825850375
+              sortKey: -1779821666428
+              description: ""
+            children:
+              - name: Job Requests (company)
+                meta:
+                  id: fld_8021ab877bcf409a9db7b9fcc26388de
+                  created: 1779335710849
+                  modified: 1779826705671
+                  sortKey: -1779821932187
+                  description: ""
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/job-requests/{{ _.jr_id_company
+                      }}/submit"
+                    name: POST /companies/me/job-requests/{id}/submit – Enviar a revisión
+                      (draft→submitted)
+                    meta:
+                      id: req_ca33ca5056d04e8abcd3b476f825d461
+                      created: 1779336998443
+                      modified: 1779457853877
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779336998443
+                    method: POST
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/job-requests/{{ _.jr_id_company
+                      }}/close"
+                    name: POST /companies/me/job-requests/{id}/close – Cerrar
+                      (submitted|approved→closed)
+                    meta:
+                      id: req_ab8fdfc80ae745488c43c4b46c4b8824
+                      created: 1779337119961
+                      modified: 1779457853877
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779337119961
+                    method: POST
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/job-requests/{{ _.jr_id_company }}"
+                    name: PATCH /companies/me/job-requests/{id} – Editar draft (parcial, COALESCE)
+                    meta:
+                      id: req_6b17a2b0b8bd4d7ba0a4e3e9b7b4c346
+                      created: 1779337204660
+                      modified: 1779457853877
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779337204660
+                    method: PATCH
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        { 
+                        	"titulo": "Cajera turno mañana", 
+                          "cantidadVacantes": 3 
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/job-requests"
+                    name: GET /companies/me/job-requests – Listar solicitudes propias
+                    meta:
+                      id: req_00a4ca19789748379bd58d07ea600221
+                      created: 1779910000021
+                      modified: 1779921825486
+                      isPrivate: false
+                      description: "Lista las solicitudes de empleo de la empresa autenticada con
+                        paginación. Query params: page (default 1), limit
+                        (default 20, max 100), estado (opcional:
+                        DRAFT|SUBMITTED|APPROVED|REJECTED|CLOSED). Requiere
+                        token con rol COMPANY."
+                      sortKey: -1779337204960
+                    method: GET
+                    parameters:
+                      - name: page
+                        value: "1"
+                        description: ""
+                        disabled: false
+                      - name: limit
+                        value: "20"
+                        description: ""
+                        disabled: false
+                      - name: estado
+                        value: DRAFT
+                        description: "Filtrar por estado: DRAFT | SUBMITTED | APPROVED | REJECTED |
+                          CLOSED"
+                        disabled: true
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.6.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/job-requests"
+                    name: POST /companies/me/job-requests – Crear solicitud (draft)
+                    meta:
+                      id: req_3a6690b0d8974b2183fe6702445ca408
+                      created: 1779910000022
+                      modified: 1780005552989
+                      isPrivate: false
+                      description: Crea una nueva solicitud de empleo en estado DRAFT. contactoId debe
+                        ser UUID de un contacto de la empresa (opcional).
+                        municipioId debe ser UUID válido de municipio
+                        (opcional). Requiere token con rol COMPANY.
+                      sortKey: -1779337204860
+                    method: POST
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "title": "Desarrollador Full SNack",
+                          "vacancies_count": 2,
+                          "description": "Se requiere profesional Hambre.",
+                          "contact_id": null,
+                          "municipality_id": null,
+                          "address": "Calle 100 # 20-30 Of. 401"
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                      - name: User-Agent
+                        value: insomnia/12.6.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/job-requests/{{ _.jr_id_company }}"
+                    name: GET /companies/me/job-requests/{id} – Detalle solicitud propia
+                    meta:
+                      id: req_3ad6f19c43a14ca2813bf0d0dbab0454
+                      created: 1779910000023
+                      modified: 1780005584423
+                      isPrivate: false
+                      description: Obtiene el detalle de una solicitud de empleo de la empresa
+                        autenticada. Usa _.jr_id_company del Base Environment.
+                        Requiere token con rol COMPANY.
+                      sortKey: -1779337204760
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.6.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Profile
+                meta:
+                  id: fld_db711468ef944ebe9836cb6bac0796a7
+                  created: 1779821852598
+                  modified: 1779826705672
+                  sortKey: -1779821932387
+                  description: ""
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/companies/me"
+                    name: GET    /companies/me           – Obtener perfil propio (company)
+                    meta:
+                      id: req_dce53f7a7e4f4c879fabffb10a275155
+                      created: 1779746375582
+                      modified: 1779888774538
+                      isPrivate: false
+                      description: >-
+                        GET /api/v1/candidates/me/opportunities
+
+
+                        Devuelve el listado de vacantes disponibles ordenadas
+                        por relevancia para el candidato autenticado.
+
+
+                        Precondiciones para que devuelva datos:
+
+
+                        Token Bearer válido con perfil de candidato en IAM.
+
+                        Que existan vacantes en estado open, con solicitud
+                        approved y empresa activa.
+
+                        Opcionales (afectan el puntajeRelevancia y el orden):
+
+
+                        Preferencias del candidato (salarioMinimo,
+                        salarioMaximo, tipoContrato, modalidadTrabajo,
+                        municipioId) — sin ellas el score será 0 para todas.
+
+                        Experiencia laboral con cnoCodigo — mejora el match de
+                        ocupación.
+
+                        Nota: si no hay vacantes que cumplan las condiciones,
+                        devuelve "data": [] con 200. No requiere paginación por
+                        ahora — retorna todas las vacantes disponibles de una
+                        sola vez.
+                      sortKey: -1779822012483
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me"
+                    name: PATCH /companies/me – Actualizar perfil empresa
+                    meta:
+                      id: req_7410eda6b336478198fc1d3f548ce25e
+                      created: 1779910000003
+                      modified: 1780002164003
+                      isPrivate: false
+                      description: Actualiza los datos del perfil de la empresa autenticada. Todos los
+                        campos son opcionales (PATCH parcial). Requiere token
+                        con rol COMPANY.
+                      sortKey: -1779822012583
+                    method: PATCH
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "legal_name": "Empresa Demo S.A.S1.",
+                          "commercial_name": "Demo C1df",
+                          "legal_rep": "Juan ddfCalvo1",
+                          "ciiu_sector": "6201",
+                          "size": "grande",
+                          "website": "https://www.democorp.co",
+                          "email": "contacto@democorp.co",
+                          "phone": "3001234567",
+                          "address": "Calle 123 # 45-67",
+                          "municipality_id": null
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                      - name: User-Agent
+                        value: insomnia/12.6.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Contacts
+                meta:
+                  id: fld_c6f0383108a749a39b2d0e7292f9b4a9
+                  created: 1779821865592
+                  modified: 1779826705672
+                  sortKey: -1779821932287
+                  description: ""
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/contacts "
+                    name: GET /companies/me/contacts  – Listar contanto empresa
+                    meta:
+                      id: req_07c93e6e04e4426cbe9c25d747388617
+                      created: 1779899764728
+                      modified: 1779913435364
+                      isPrivate: false
+                      description: ""
+                      sortKey: -1779844100181
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/contacts"
+                    name: POST /companies/me/contacts – Crear contacto
+                    meta:
+                      id: req_43a9440d4cef49d794dad79a6a6eeb2d
+                      created: 1779910000011
+                      modified: 1780001388554
+                      isPrivate: false
+                      description: Crea un nuevo contacto para la empresa autenticada. Si
+                        esPrincipal=true y ya existe uno principal → 409
+                        CONFLICT. Requiere token con rol COMPANY.
+                      sortKey: -1779913325206
+                    method: POST
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "first_names": "María",
+                          "last_names": "García López",
+                          "position": "Gerente de Recursos Humanos",
+                          "email": "maria.garcia@democorp.co",
+                          "phone": "3109876543",
+                          "is_primary": false
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                      - name: User-Agent
+                        value: insomnia/12.6.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/contacts/{{ _.contact_id }}"
+                    name: PATCH /companies/me/contacts/{id} – Actualizar contacto
+                    meta:
+                      id: req_7da854aa574c439593becf168e043b48
+                      created: 1779910000012
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: Actualiza un contacto existente de la empresa autenticada. Todos
+                        los campos son opcionales. Usa _.contact_id (agrega la
+                        variable al Base Environment con el UUID del contacto).
+                        Requiere token con rol COMPANY.
+                      sortKey: -1779913325306
+                    method: PATCH
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "nombres": "María Actualizada",
+                          "apellidos": "García López",
+                          "cargo": "Directora de Talento Humano",
+                          "correoElectronico": "m.garcia@democorp.co",
+                          "telefono": "3201112233",
+                          "esPrincipal": true
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                      - name: User-Agent
+                        value: insomnia/12.6.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/contacts/{{ _.contact_id }}"
+                    name: DELETE /companies/me/contacts/{id} – Eliminar contacto (soft-delete)
+                    meta:
+                      id: req_5d52b7b3128c45b1beca9cdedf8a797a
+                      created: 1779910000013
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: Soft-delete de un contacto de la empresa autenticada. Responde 204
+                        No Content si fue eliminado correctamente. Usa
+                        _.contact_id (agrega la variable al Base Environment).
+                        Requiere token con rol COMPANY.
+                      sortKey: -1779913325406
+                    method: DELETE
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.6.0
+                        description: ""
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+              - name: Applications received
+                meta:
+                  id: fld_752ed6ba366e44e18d685051f1cbb217
+                  created: 1779821915045
+                  modified: 1779826705671
+                  sortKey: -1779821931987
+                  description: ""
+              - name: Vacancies
+                meta:
+                  id: fld_ad1bca9db615435f9579b57db9bdb46c
+                  created: 1779821931787
+                  modified: 1779826705672
+                  sortKey: -1779821932087
+                  description: ""
+                children:
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/vacancies/{{ _.vacancy_id
+                      }}/applications"
+                    name: GET — Listar postulaciones de una vacante
+                    meta:
+                      id: req_226c9d1c61ce4861b334856cffb2b089
+                      created: 1779915000011
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: "Lista paginada de postulaciones de una vacante de la empresa
+                        autenticada. Query params: status (opcional), page
+                        (default 1), limit (default 20 max 100)."
+                      sortKey: -1779921728052
+                    method: GET
+                    parameters:
+                      - name: status
+                        value: ""
+                        disabled: true
+                      - name: page
+                        value: "1"
+                        disabled: false
+                      - name: limit
+                        value: "20"
+                        disabled: false
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                      tokenPrefix: Bearer
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/vacancies/{{ _.vacancy_id
+                      }}/applications/{{ _.application_id }}"
+                    name: GET — Detalle de una postulación
+                    meta:
+                      id: req_4f8a7835e38d4e42a6afed93c726513f
+                      created: 1779915000012
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: Detalle de una postulación. Valida ownership de vacante y
+                        postulación.
+                      sortKey: -1779921727952
+                    method: GET
+                    headers:
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                      tokenPrefix: Bearer
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+                  - url: "{{ _.emp_url }}/api/v1/companies/me/vacancies/{{ _.vacancy_id
+                      }}/applications/{{ _.application_id }}/status"
+                    name: POST — Cambiar estado de una postulación
+                    meta:
+                      id: req_4d3e914dda174ba8a6800f5159cb2358
+                      created: 1779915000013
+                      modified: 1779998750159
+                      isPrivate: false
+                      description: "Cambia el estado de una postulación. Estados permitidos:
+                        screening, shortlisted, rejected, placed."
+                      sortKey: -1779921727852
+                    method: POST
+                    body:
+                      mimeType: application/json
+                      text: |-
+                        {
+                          "status": "screening",
+                          "notes": "Candidato preseleccionado para entrevista"
+                        }
+                    headers:
+                      - name: Content-Type
+                        value: application/json
+                        disabled: false
+                      - name: User-Agent
+                        value: insomnia/12.5.0
+                        disabled: false
+                    authentication:
+                      type: oauth2
+                      grantType: password
+                      accessTokenUrl: "{{ _.kc_url }}/realms/{{ _.kc_realm
+                        }}/protocol/openid-connect/token"
+                      clientId: "{{ _.kc_client_id }}"
+                      username: "{{ _.company_username }}"
+                      password: "{{ _.company_password }}"
+                      credentialsInBody: true
+                      tokenPrefix: Bearer
+                    settings:
+                      renderRequestBody: true
+                      encodeUrl: true
+                      followRedirects: global
+                      cookies:
+                        send: true
+                        store: true
+                      rebuildPath: true
+          - name: Vacancies (public search)
+            meta:
+              id: fld_ecb72979004749ff858c608ef4287431
+              created: 1779827194298
+              modified: 1779829227101
+              sortKey: -1779821666403
+              description: ""
+            children:
+              - url: http://localhost:8005/api/v1/vacancies
+                name: Consultar Vacantes
+                meta:
+                  id: req_0671524c6eb9412d96e35b617e221ed9
+                  created: 1779852052466
+                  modified: 1779998750159
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779852052467
+                method: GET
+                headers:
+                  - name: User-Agent
+                    value: insomnia/11.6.1
+                authentication:
+                  type: oauth2
+                  grantType: authorization_code
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://localhost:8005/api/v1/vacancies?search=logistico&salaryMin=1200000&page=1&limit=10&sort=published_at&direction=desc
+                name: Consultar Vacantes Parámetros
+                meta:
+                  id: req_bac3323cdcc24df187f56ad6a1923774
+                  created: 1779852327392
+                  modified: 1779998750159
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779852327392
+                method: GET
+                headers:
+                  - name: User-Agent
+                    value: insomnia/11.6.1
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: http://localhost:8005/api/v1/vacancies/0b5d55c0-9e0f-4b6f-9b3d-1c3a8b5e2f11
+                name: Consultar Vacante Detalle
+                meta:
+                  id: req_56cc26da534f4a6a860cb005f354c570
+                  created: 1779852425623
+                  modified: 1779998750159
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779852425623
+                method: GET
+                headers:
+                  - name: User-Agent
+                    value: insomnia/11.6.1
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+      - name: 00 — Auth (Keycloak)
+        meta:
+          id: fld_0a76ac03631b4c8fa69bf0fd77dd7e7c
+          created: 1779339459052
+          modified: 1779888774537
+          sortKey: -1779338421195.5
+          description: ""
+        children:
+          - url: "{{ _.kc_url }}/realms/ape/protocol/openid-connect/token"
+            name: POST /token – Login OFFICIAL (Keycloak, dev)
+            meta:
+              id: req_12e33ef450c54de2bc74fc26c6ab4932
+              created: 1779339463212
+              modified: 1779888774537
+              isPrivate: false
+              description: ""
+              sortKey: -1779343018167
+            method: POST
+            body:
+              mimeType: application/x-www-form-urlencoded
+              params:
+                - name: grant_type
+                  value: password
+                  description: ""
+                  disabled: false
+                - name: client_id
+                  value: smoke-test-cli
+                  description: ""
+                  disabled: false
+                - name: username
+                  value: official-test
+                  description: ""
+                  disabled: false
+                - name: password
+                  value: test123
+                  description: ""
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: application/x-www-form-urlencoded
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.kc_url }}/realms/ape/protocol/openid-connect/token"
+            name: POST /token – Login COMPANY (Keycloak, dev)
+            meta:
+              id: req_e439940c94434a9b8f30e3c4a08c5185
+              created: 1779343018067
+              modified: 1779888774538
+              isPrivate: false
+              description: ""
+              sortKey: -1779343018067
+            method: POST
+            body:
+              mimeType: application/x-www-form-urlencoded
+              params:
+                - name: grant_type
+                  value: password
+                  description: ""
+                  disabled: false
+                - name: client_id
+                  value: smoke-test-cli
+                  description: ""
+                  disabled: false
+                - name: username
+                  value: "76266325"
+                  description: ""
+                  disabled: false
+                - name: password
+                  value: admin
+                  description: ""
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: application/x-www-form-urlencoded
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.kc_url }}/realms/ape/protocol/openid-connect/token"
+            name: POST /token – Login CANDIDATE (Keycloak, dev)
+            meta:
+              id: req_50ce1f7fe9884577a3c514ad1a3019e3
+              created: 1779380392365
+              modified: 1779888774537
+              isPrivate: false
+              description: ""
+              sortKey: -1779343018117
+            method: POST
+            body:
+              mimeType: application/x-www-form-urlencoded
+              params:
+                - name: grant_type
+                  value: password
+                  description: ""
+                  disabled: false
+                - name: client_id
+                  value: smoke-test-cli
+                  description: ""
+                  disabled: false
+                - name: username
+                  value: "12345678"
+                  description: ""
+                  disabled: false
+                - name: password
+                  value: "1234"
+                  description: ""
+                  disabled: false
+            headers:
+              - name: Content-Type
+                value: application/x-www-form-urlencoded
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: 01 — IAM Service
+        meta:
+          id: fld_f677c032a89045d08da220de2b70c7af
+          created: 1779379093212
+          modified: 1779888774537
+          sortKey: -1779338421095.5
+          description: ""
+        children:
+          - name: Registrations
+            meta:
+              id: fld_e5f112c43ab04220958e1426307901ec
+              created: 1779822524635
+              modified: 1779825850375
+              sortKey: -1779822524635
+              description: ""
+            children:
+              - url: "{{ _.iam_url }}/api/v1/registrations/company"
+                name: POST /registrations/company – Registrar empresa
+                meta:
+                  id: req_a404014d1f77470cbe5313c68db4e321
+                  created: 1779379101475
+                  modified: 1780004503547
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779822531621
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                        "documentType": "NIT",
+                        "documentNumber": "76266r32571q",
+                        "email": "ccalmbas@s7reana.ed1.co"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: User-Agent
+                    value: insomnia/12.5.0
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{ _.iam_url }}/api/v1/registrations/candidate"
+                name: POST /registrations/candidate – Registrar candidato
+                meta:
+                  id: req_241663b4701d4946b4a1cbee7438c614
+                  created: 1779380590886
+                  modified: 1780004814634
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1779822531721
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                        "documentType": "CC",
+                        "documentNumber": "candsdate1-test",
+                        "email": "candideto1s1-test@apetest1.local"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: User-Agent
+                    value: insomnia/12.5.0
+                    description: ""
+                    disabled: false
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+  - name: Fuc sena
+    meta:
+      id: fld_bab3dd32068945078a041a3a975253f2
+      created: 1777065818055
+      modified: 1779394356387
+      sortKey: -1777065340120.5
+      description: ""
+    children:
+      - name: 1. Auth
+        meta:
+          id: fld_de610e886982496cb9aed6aa6ddd3e4e
+          created: 1775769263325
+          modified: 1777299644350
+          sortKey: -1777066319720
+          description: Endpoints de autenticación - NO requieren JWT
+        children:
+          - url: "{{base_url}}/api/v1/auth/signup"
+            name: Signup - Registrar usuario
+            meta:
+              id: req_9116336e3bd54696a05f04ce8b0c9fc1
+              created: 1775769263332
+              modified: 1777299644525
+              isPrivate: false
+              description: ""
+              sortKey: -1775769263332
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "id_user": "12345678",
+                  "username": "juanperez",
+                  "password": "password123",
+                  "first_name": "Juan",
+                  "middle_name": "Carlos",
+                  "last_name": "Pérez",
+                  "second_last_name": "García",
+                  "birth_country": "Colombia",
+                  "birth_state": "Cundinamarca",
+                  "birth_city": "Bogotá",
+                  "document_type": "CC",
+                  "issue_country": "Colombia",
+                  "issue_state": "Cundinamarca",
+                  "issue_city": "Bogotá",
+                  "email": "juanperez@email.com",
+                  "gender": "MASCULINO",
+                  "lgbtiq_identity": false
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{base_url}}/api/v1/auth/login"
+            name: Login - Iniciar sesión
+            meta:
+              id: req_06039d9e35704d85a3bd40bff9fb6b48
+              created: 1775769263333
+              modified: 1777299644370
+              isPrivate: false
+              description: ""
+              sortKey: -1775769263333
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "id_user": "12345678",
+                  "password": "password123",
+                  "document_type": "CC"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{base_url}}/api/v1/auth/validate-email?email=test@email.com"
+            name: Validate Email - Verificar disponibilidad
+            meta:
+              id: req_0a13a5fae2214246933a6bc21f8d5ebc
+              created: 1775769263334
+              modified: 1777299644382
+              isPrivate: false
+              description: ""
+              sortKey: -1775769263334
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: 2. Users
+        meta:
+          id: fld_73127c903fd145679ceb29c44d8ac398
+          created: 1775769263326
+          modified: 1777299644314
+          sortKey: -1777066319620
+          description: Gestión de usuarios - REQUIEREN JWT
+        children:
+          - url: "{{base_url}}/api/v1/users/me"
+            name: Get - Obtener mis datos
+            meta:
+              id: req_06aef72d046f42f5b2363fd43c1c8c50
+              created: 1775769263335
+              modified: 1777299644373
+              isPrivate: false
+              description: ""
+              sortKey: -1775769263335
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{jwt_token}}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{base_url}}/api/v1/users/me"
+            name: Update - Actualizar mis datos
+            meta:
+              id: req_d030e6b3bdf5426c9e294982fbae2568
+              created: 1775769263336
+              modified: 1777299644579
+              isPrivate: false
+              description: ""
+              sortKey: -1775769263336
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "first_name": "Juan Carlos",
+                  "middle_name": "Antonio",
+                  "last_name": "Pérez García",
+                  "phone_number": "3001234567",
+                  "phone_type": "CELULAR"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{jwt_token}}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: 4. General
+        meta:
+          id: fld_260a4a56feb640c68ff372aba72ae41c
+          created: 1775769263327
+          modified: 1777299644272
+          sortKey: -1777066319420
+          description: Sisben y Resultados
+        children:
+          - name: Sisben
+            meta:
+              id: fld_458b253618d747c489bc8b93c7922674
+              created: 1775769263340
+              modified: 1777299644284
+              sortKey: -1775769263340
+              description: ""
+            children:
+              - url: "{{base_url}}/api/v1/general/sisben/"
+                name: Create - Registrar sisben
+                meta:
+                  id: req_af2cb74e5c1545768100bb056f011d8f
+                  created: 1775769263341
+                  modified: 1777299644550
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263341
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "group": "A",
+                      "sub_group": "A1"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/general/sisben/me"
+                name: Get - Obtener mi sisben
+                meta:
+                  id: req_2b41b89964c646e69d6c6c51a6fa5f88
+                  created: 1775769263342
+                  modified: 1777299644404
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263342
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/general/sisben/me"
+                name: Update - Actualizar sisben
+                meta:
+                  id: req_69094f0f7f5445efa2570a4c1bd7e11a
+                  created: 1775769263343
+                  modified: 1777299644472
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263343
+                method: PUT
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "group": "B",
+                      "sub_group": "B1"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+      - name: 3. Geo
+        meta:
+          id: fld_ad81a245f2ab4334bc37e1e65e213a1e
+          created: 1775769263327
+          modified: 1777299644324
+          sortKey: -1777066319520
+          description: Información geográfica
+        children:
+          - url: "{{base_url}}/api/v1/geo/"
+            name: Create - Crear ubicación
+            meta:
+              id: req_5658c0569493472f85897d3ec58fff43
+              created: 1775769263337
+              modified: 1777299644437
+              isPrivate: false
+              description: ""
+              sortKey: -1775769263337
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "residence_country": "Colombia",
+                  "residence_department": "Cundinamarca",
+                  "residence_city": "Bogotá",
+                  "residence_zone": "URBANA",
+                  "main_avenue": "Carrera",
+                  "main_route_number": "7",
+                  "neighborhood": "Chapinero",
+                  "address_details": "Apartamento 301"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{jwt_token}}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{base_url}}/api/v1/geo/me"
+            name: Get - Obtener mi ubicación
+            meta:
+              id: req_d25701f2525c447ebf74bb628bc36f19
+              created: 1775769263338
+              modified: 1777299644584
+              isPrivate: false
+              description: ""
+              sortKey: -1775769263338
+            method: GET
+            headers:
+              - name: Authorization
+                value: Bearer {{jwt_token}}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{base_url}}/api/v1/geo/me"
+            name: Update - Actualizar ubicación
+            meta:
+              id: req_bd22cf01a31b4b56983a41ab9862cc07
+              created: 1775769263339
+              modified: 1777299644566
+              isPrivate: false
+              description: ""
+              sortKey: -1775769263339
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "residence_department": "Antioquia",
+                  "residence_city": "Medellín",
+                  "neighborhood": "El Poblado"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: Authorization
+                value: Bearer {{jwt_token}}
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: 5. Population
+        meta:
+          id: fld_44be91cc9e7144c99c8e9a899a5ac531
+          created: 1775769263328
+          modified: 1777299644282
+          sortKey: -1777066319320
+          description: Etnica, Discap, Victima, Campesina, Hogar
+        children:
+          - name: Etnica
+            meta:
+              id: fld_ea6e00c9253b493dbf59e07581d2a3df
+              created: 1775769263347
+              modified: 1777299644358
+              sortKey: -1775769263347
+              description: ""
+            children:
+              - url: "{{base_url}}/api/v1/population/etnica/"
+                name: Create - Registrar grupo étnico
+                meta:
+                  id: req_1e156bd894f94a9dae0a6904576f9dba
+                  created: 1775769263351
+                  modified: 1777299644396
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263351
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "ethnic_group": "INDIGENA",
+                      "native_language": true
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/etnica/me"
+                name: Get - Obtener mi etnica
+                meta:
+                  id: req_270f2285cec14017a73d169707f6de39
+                  created: 1775769263352
+                  modified: 1777299644403
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263352
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/etnica/me"
+                name: Update - Actualizar etnica
+                meta:
+                  id: req_eb068a60a0ac4b1493b1125d7630c4f4
+                  created: 1775769263352
+                  modified: 1777299644602
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263352
+                method: PUT
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "ethnic_group": "ROM"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: Discap
+            meta:
+              id: fld_94ae110682d5451a87d7ca7e8af0ecbb
+              created: 1775769263348
+              modified: 1777299644319
+              sortKey: -1775769263348
+              description: ""
+            children:
+              - url: "{{base_url}}/api/v1/population/discap/"
+                name: Create - Registrar discapacidad
+                meta:
+                  id: req_8ab4f0daff53471ca0ee31f90ba81360
+                  created: 1775769263353
+                  modified: 1777299644518
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263353
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "has_disability": true,
+                      "disability_specific": "MOTRIZ",
+                      "is_certified": true,
+                      "has_rlcpd": true
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/discap/me"
+                name: Get - Obtener mi discapacidad
+                meta:
+                  id: req_5fcd12a7a9a240f8ab9662f1b28b76ca
+                  created: 1775769263354
+                  modified: 1777299644452
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263354
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/discap/me"
+                name: Update - Actualizar discapacidad
+                meta:
+                  id: req_d0e9486d8721496988afab0bc0df1ac9
+                  created: 1775769263355
+                  modified: 1777299644580
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263355
+                method: PUT
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "disability_specific": "VISUAL"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: Victima
+            meta:
+              id: fld_30b5f6ba99d84bad8c483b55419fcf69
+              created: 1775769263349
+              modified: 1777299644273
+              sortKey: -1775769263349
+              description: ""
+            children:
+              - url: "{{base_url}}/api/v1/population/victima/"
+                name: Create - Registrar víctima
+                meta:
+                  id: req_205f8a07bc9c4589b64fdc604913e611
+                  created: 1775769263355
+                  modified: 1777299644398
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263355
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "is_victim": true,
+                      "victimizing_event": "DESPLAZAMIENTO FORZADO"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/victima/me"
+                name: Get - Obtener mi victima
+                meta:
+                  id: req_5dbdad2e652546a1a5de482aa4f451c2
+                  created: 1775769263356
+                  modified: 1777299644450
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263356
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/victima/me"
+                name: Update - Actualizar victima
+                meta:
+                  id: req_5a4ded9549ad40dfa7076fcf0746bea2
+                  created: 1775769263357
+                  modified: 1777299644442
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263357
+                method: PUT
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "is_victim": false
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: Hogar
+            meta:
+              id: fld_724d190184da4f34adc72fa7ab3aea8c
+              created: 1775769263350
+              modified: 1777299644309
+              sortKey: -1775769263350
+              description: ""
+            children:
+              - url: "{{base_url}}/api/v1/population/hogar/me"
+                name: Get - Obtener mi hogar
+                meta:
+                  id: req_6247035aaf754cc0a027f3dab8f0de05
+                  created: 1775769263361
+                  modified: 1777299644457
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263361
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/hogar/"
+                name: Create - Registrar hogar
+                meta:
+                  id: req_dcb47792b1fb410f9dfb0d90cdd1cefe
+                  created: 1775769263361
+                  modified: 1777299644592
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263361
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "is_head_of_household": true,
+                      "marital_status": "SOLTERO"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/hogar/me"
+                name: Update - Actualizar hogar
+                meta:
+                  id: req_478500c93c944ea0a937149de67fe9c3
+                  created: 1775769263362
+                  modified: 1777299644423
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263362
+                method: PUT
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "marital_status": "CASADO"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: Campesina
+            meta:
+              id: fld_b30e6a143312423f9f485fb54316b69e
+              created: 1775769263350
+              modified: 1777299644332
+              sortKey: -1775769263350
+              description: ""
+            children:
+              - url: "{{base_url}}/api/v1/population/campesina/"
+                name: Create - Registrar campesino
+                meta:
+                  id: req_ebc07269caf04aea9ef417ab6965b410
+                  created: 1775769263358
+                  modified: 1777299644604
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263358
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "is_peasant": true,
+                      "peasant_community": true,
+                      "economic_activity": "AGRICULTURA"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/campesina/me"
+                name: Get - Obtener mi campesina
+                meta:
+                  id: req_1762a7151e724dad870a97c518bc9ecf
+                  created: 1775769263359
+                  modified: 1777299644395
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263359
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/population/campesina/me"
+                name: Update - Actualizar campesina
+                meta:
+                  id: req_34f62c1361b6496496c7c10a76cb39b5
+                  created: 1775769263360
+                  modified: 1777299644408
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263360
+                method: PUT
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "economic_activity": "GANADERÍA"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+      - name: 6. SYE
+        meta:
+          id: fld_02035345c7224f81ab1801d76e20b09d
+          created: 1775769263330
+          modified: 1777299644250
+          sortKey: -1777066319220
+          description: Educación y Salud
+        children:
+          - name: Edu
+            meta:
+              id: fld_0778b6ae5c2549749a4f45739d822f45
+              created: 1775769263363
+              modified: 1777299644253
+              sortKey: -1775769263363
+              description: ""
+            children:
+              - url: "{{base_url}}/api/v1/sye/edu/"
+                name: Create - Registrar educación
+                meta:
+                  id: req_58b1cc6c36bc4ac797e7c3019d32f1dc
+                  created: 1775769263365
+                  modified: 1777299644441
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263365
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "max_education_level": "BACHILLER",
+                      "school_name": "COLEGIO NACIONAL",
+                      "school_location": "BOGOTÁ",
+                      "last_year_completed": "2015",
+                      "high_school_diploma_earned": "SI",
+                      "icfes_document_type": "CERTIFICADO",
+                      "icfes_document_num": "ABC123456",
+                      "snp": "1234567890",
+                      "icfes_register": "REG2020",
+                      "icfes_year": 2020,
+                      "icfes_score": 350
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/sye/edu/me"
+                name: Get - Obtener mi educación
+                meta:
+                  id: req_bb3026e77c35445f905bcf7e4b5608d6
+                  created: 1775769263366
+                  modified: 1777299644565
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263366
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/sye/edu/me"
+                name: Update - Actualizar educación
+                meta:
+                  id: req_f1ea2c88615f47a7b4023e82baacb2ef
+                  created: 1775769263367
+                  modified: 1777299644614
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263367
+                method: PUT
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "max_education_level": "TECNICO",
+                      "school_name": "SENA"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+          - name: Salud
+            meta:
+              id: fld_d61549906ffa4ce6995deb219b61c59f
+              created: 1775769263364
+              modified: 1777299644348
+              sortKey: -1775769263364
+              description: ""
+            children:
+              - url: "{{base_url}}/api/v1/sye/salud/"
+                name: Create - Registrar salud
+                meta:
+                  id: req_fe6793d08fc44351bb22a2b74f2ebb29
+                  created: 1775769263368
+                  modified: 1777299644624
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263368
+                method: POST
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "has_rlcpd": "si",
+                      "social_security_regime": "CONTRIBUTIVO"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/sye/salud/me"
+                name: Get - Obtener mi salud
+                meta:
+                  id: req_611aa3611d3f4b159b22759f96d4b761
+                  created: 1775769263369
+                  modified: 1777299644454
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263369
+                method: GET
+                headers:
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+              - url: "{{base_url}}/api/v1/sye/salud/me"
+                name: Update - Actualizar salud
+                meta:
+                  id: req_20c64be016bb4aa0ac91ad393b38a068
+                  created: 1775769263370
+                  modified: 1777299644399
+                  isPrivate: false
+                  description: ""
+                  sortKey: -1775769263370
+                method: PUT
+                body:
+                  mimeType: application/json
+                  text: |-
+                    {
+                      "social_security_regime": "SUBSIDIADO"
+                    }
+                headers:
+                  - name: Content-Type
+                    value: application/json
+                  - name: Authorization
+                    value: Bearer {{jwt_token}}
+                settings:
+                  renderRequestBody: true
+                  encodeUrl: true
+                  followRedirects: global
+                  cookies:
+                    send: true
+                    store: true
+                  rebuildPath: true
+  - name: victims-backend
+    meta:
+      id: fld_f55b5426bfb24ce595c116194ef3a826
+      created: 1777070270822
+      modified: 1777299644363
+      sortKey: -1777065180809
+      description: ""
+    children:
+      - name: Care Lines
+        meta:
+          id: fld_0db6f707e28a4b2890c5dbb1bf1f6d0e
+          created: 1740873600000
+          modified: 1777998828963
+          sortKey: -1777070280130
+          description: Endpoints para consulta de lineas de atencion (APE y SENA) por
+            departamento. Retornan informacion de contacto, direccion y horarios
+            de atencion.
+        children:
+          - url: "{{ _.base_url }}/lines/sena/ANTIOQUIA"
+            name: Get SENA Care Lines
+            meta:
+              id: req_6cc98e38733a4810a8abfa1486b0970b
+              created: 1740873600000
+              modified: 1777299644476
+              isPrivate: false
+              description: >-
+                Obtiene las lineas de atencion SENA para un departamento.
+
+
+                ## Path Parameter
+
+                | Parametro | Tipo | Descripcion |
+
+                |-----------|------|-------------|
+
+                | `:department` | string | Nombre del departamento (ej:
+                ANTIOQUIA, CUNDINAMARCA) |
+
+
+                ## Respuesta exitosa (200)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "department": "ANTIOQUIA",
+                      "city": "MEDELLIN",
+                      "contact": "Centro SENA",
+                      "address": "Carrera 70 # 30-15",
+                      "service_hours": "Lunes a Viernes 7:00 - 16:00",
+                      "phone": "6044445678"
+                    }
+                  ],
+                  "message": "Lineas de atencion SENA obtenidas exitosamente"
+                }
+
+                ```
+
+
+                ## Errores posibles
+
+                - `400` — El department es requerido
+
+                - `500` — Error al obtener lineas de atencion SENA
+              sortKey: -1740873600001
+            method: GET
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/lines/ape/ANTIOQUIA"
+            name: Get APE Care Lines
+            meta:
+              id: req_8b7f82abfbd34bee94c1868774f8b45e
+              created: 1740873600000
+              modified: 1777299644521
+              isPrivate: false
+              description: >-
+                Obtiene las lineas de atencion APE para un departamento.
+
+
+                ## Path Parameter
+
+                | Parametro | Tipo | Descripcion |
+
+                |-----------|------|-------------|
+
+                | `:department` | string | Nombre del departamento (ej:
+                ANTIOQUIA, CUNDINAMARCA) |
+
+
+                ## Respuesta exitosa (200)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "department": "ANTIOQUIA",
+                      "city": "MEDELLIN",
+                      "contact": "Centro de Atencion",
+                      "address": "Calle 50 # 45-20",
+                      "service_hours": "Lunes a Viernes 8:00 - 17:00",
+                      "phone": "6044441234"
+                    }
+                  ],
+                  "message": "Lineas de atencion APE obtenidas exitosamente"
+                }
+
+                ```
+
+
+                ## Errores posibles
+
+                - `400` — El department es requerido
+
+                - `500` — Error al obtener lineas de atencion APE
+              sortKey: -1740873600002
+            method: GET
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Dashboard
+        meta:
+          id: fld_48e209ebcd9948559e1bc674ce460ae9
+          created: 1740873600000
+          modified: 1777998828963
+          sortKey: -1777070280330
+          description: Endpoints de estadisticas y graficas. Retornan datos agregados
+            listos para consumir desde componentes de graficas en el frontend
+            (Chart.js, Recharts, etc.).
+        children:
+          - url: "{{ _.base_url }}/dashboard/cities"
+            name: Dashboard - Cities
+            meta:
+              id: req_66c345ff9f404ab78a89786e040a6e1f
+              created: 1740873600000
+              modified: 1777299644466
+              isPrivate: false
+              description: >-
+                Obtiene el conteo de victimas agrupado por ciudad.
+
+
+                ## Query Parameters
+
+                | Parametro | Tipo | Requerido | Descripcion |
+
+                |-----------|------|-----------|-------------|
+
+                | `department` | string | No | Filtrar por departamento (vacio =
+                todos) |
+
+
+                ## Respuesta exitosa (200)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "city": "MEDELLIN",
+                      "total_victims": 350000
+                    },
+                    {
+                      "city": "BOGOTA",
+                      "total_victims": 280000
+                    },
+                    {
+                      "city": "SIN_DATO",
+                      "total_victims": 50000
+                    }
+                  ],
+                  "message": "Datos de ciudades obtenidos exitosamente"
+                }
+
+                ```
+
+
+                > Nota: los valores nulos o vacios se agrupan como `SIN_DATO`.
+
+
+                ## Errores posibles
+
+                - `500` — Error al consultar ciudades
+              sortKey: -1740873600001
+            method: GET
+            parameters:
+              - name: department
+                value: ""
+                description: Departamento (vacio = todos)
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/dashboard/age-group"
+            name: Dashboard - Age Group
+            meta:
+              id: req_6fda7806fd3e46cbbb008508c69e91c4
+              created: 1740873600000
+              modified: 1777299644482
+              isPrivate: false
+              description: >-
+                Obtiene la distribucion de victimas por grupo etario.
+
+
+                ## Query Parameters
+
+                | Parametro | Tipo | Requerido | Descripcion |
+
+                |-----------|------|-----------|-------------|
+
+                | `department` | string | No | Filtrar por departamento (vacio =
+                nivel nacional) |
+
+                | `gender` | string | No | Filtrar por genero (vacio = todos) |
+
+
+                ## Respuesta CON filtro de departamento (200)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "department_name": "ANTIOQUIA",
+                      "age_group": "Primera infancia (0-5 anos)",
+                      "total_victims": 15234
+                    },
+                    {
+                      "department_name": "ANTIOQUIA",
+                      "age_group": "Infancia (6-11 anos)",
+                      "total_victims": 12890
+                    }
+                  ],
+                  "message": "Datos de grupo etario obtenidos exitosamente"
+                }
+
+                ```
+
+
+                ## Respuesta SIN filtro (nivel nacional) (200)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "age_group": "Adultez (27-59 anos)",
+                      "total_victims": 2500000
+                    },
+                    {
+                      "age_group": "Juventud (19-26 anos)",
+                      "total_victims": 980000
+                    }
+                  ],
+                  "message": "Datos de grupo etario obtenidos exitosamente"
+                }
+
+                ```
+
+
+                ## Grupos etarios
+
+                - Primera infancia (0-5 anos)
+
+                - Infancia (6-11 anos)
+
+                - Adolescencia temprana (12-13 anos)
+
+                - Adolescencia (14-18 anos)
+
+                - Juventud (19-26 anos)
+
+                - Adultez (27-59 anos)
+
+                - Persona mayor (60 anos o mas)
+
+                - Sin fecha / Otro grupo etario
+
+
+                ## Errores posibles
+
+                - `500` — Error al consultar grupo etario
+              sortKey: -1740873600003
+            method: GET
+            parameters:
+              - name: department
+                value: ""
+                description: Departamento (vacio = nivel nacional)
+              - name: gender
+                value: ""
+                description: Genero (vacio = todos)
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/dashboard/ethnic-group"
+            name: Dashboard - Ethnic Group
+            meta:
+              id: req_aa18b64439084fd68d87a7b3256b0364
+              created: 1740873600000
+              modified: 1777299644542
+              isPrivate: false
+              description: >-
+                Obtiene la distribucion de victimas por pertenencia etnica.
+
+
+                ## Query Parameters
+
+                | Parametro | Tipo | Requerido | Descripcion |
+
+                |-----------|------|-----------|-------------|
+
+                | `department` | string | No | Filtrar por departamento (vacio =
+                todos) |
+
+
+                ## Respuesta exitosa (200)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "ethnic_group": "NINGUNO",
+                      "total_victims": 5000000
+                    },
+                    {
+                      "ethnic_group": "NEGRO(A) O AFROCOLOMBIANO(A)",
+                      "total_victims": 800000
+                    },
+                    {
+                      "ethnic_group": "INDIGENA",
+                      "total_victims": 450000
+                    },
+                    {
+                      "ethnic_group": "SIN_DATO",
+                      "total_victims": 120000
+                    }
+                  ],
+                  "message": "Datos de pertenencia etnica obtenidos exitosamente"
+                }
+
+                ```
+
+
+                > Nota: los valores nulos o vacios se agrupan como `SIN_DATO`.
+
+
+                ## Errores posibles
+
+                - `500` — Error al consultar pertenencia etnica
+              sortKey: -1740873600002
+            method: GET
+            parameters:
+              - name: department
+                value: ""
+                description: Departamento (vacio = todos)
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: File Upload
+        meta:
+          id: fld_54486ca3d7914833b1fc4f8ceddee51e
+          created: 1740873600000
+          modified: 1777998828963
+          sortKey: -1777070280030
+          description: Endpoints para subida y eliminacion de archivos. Soporta carga por
+            chunks (partes) para archivos grandes (.txt, .xlsx, .xls).
+        children:
+          - url: "{{ _.base_url }}/delete/example_file.txt"
+            name: Delete File
+            meta:
+              id: req_43dc077ff71f46b6b5f089cabceee238
+              created: 1740873600000
+              modified: 1777299644421
+              isPrivate: false
+              description: |-
+                Elimina un archivo previamente subido.
+
+                ## Path Parameter
+                | Parametro | Tipo | Descripcion |
+                |-----------|------|-------------|
+                | `:fileName` | string | Nombre del archivo a eliminar |
+
+                ## Respuesta exitosa (200)
+                ```json
+                {
+                  "success": true,
+                  "message": "Archivo eliminado exitosamente"
+                }
+                ```
+
+                ## Errores posibles
+                - `400` — El nombre del archivo es requerido
+                - `500` — failed to delete file from storage
+              sortKey: -1740873600000
+            method: DELETE
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/upload"
+            name: Upload File Chunk
+            meta:
+              id: req_69f7f5ed7ac7454eb0285149b314dd19
+              created: 1740873600000
+              modified: 1777299644473
+              isPrivate: false
+              description: >-
+                Sube un chunk (parte) de archivo al servidor.
+
+
+                ## Campos (multipart/form-data)
+
+
+                | Campo | Tipo | Requerido | Descripcion |
+
+                |-------|------|-----------|-------------|
+
+                | `file` | file | Si | El archivo o chunk a subir |
+
+                | `sizeMainFile` | integer | Si | Tamano total del archivo
+                completo en bytes |
+
+
+                ## Flujo de carga por chunks
+
+
+                1. Dividir el archivo en partes nombradas con `parteN` (ej:
+                `archivo_parte1.txt`, `archivo_parte2.txt`).
+
+                2. Enviar cada parte en orden secuencial.
+
+                3. El servidor responde `is_complete: false` hasta recibir todos
+                los bytes.
+
+                4. Al completar, responde `is_complete: true` y el archivo se
+                procesa automaticamente.
+
+
+                ## Respuesta exitosa (chunk recibido)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": {
+                    "is_complete": false,
+                    "message": "chunk received successfully"
+                  },
+                  "message": "Fragmento recibido exitosamente"
+                }
+
+                ```
+
+
+                ## Respuesta exitosa (archivo completo)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": {
+                    "is_complete": true,
+                    "message": "file uploaded and processed successfully",
+                    "file_path": "/app/cmd/uploads/archivo.txt"
+                  },
+                  "message": "Archivo cargado y procesado exitosamente"
+                }
+
+                ```
+
+
+                ## Errores posibles
+
+                - `400` — El archivo es requerido
+
+                - `400` — sizeMainFile debe ser un entero valido
+
+                - `500` — Error al abrir el archivo cargado
+
+                - `500` — file type is not supported, allowed: .txt, .xlsx, .xls
+
+                - `500` — chunk arrived out of sequential order
+              sortKey: -1740873600001
+            method: POST
+            body:
+              mimeType: multipart/form-data
+              params:
+                - name: file
+                  value: ""
+                  description: Archivo o chunk a subir (.txt, .xlsx, .xls)
+                  fileName: C:\Users\rogstrix\Videos\muestra_500k_parte1.txt
+                  type: file
+                - name: sizeMainFile
+                  value: "201138210"
+                  description: Tamano total del archivo completo en bytes
+                  type: text
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Departments
+        meta:
+          id: fld_60a1307f8162452280acc62c39c22802
+          created: 1740873600000
+          modified: 1777998828963
+          sortKey: -1777070279930
+          description: Endpoints para consulta de departamentos y conteo de victimas por
+            departamento.
+        children:
+          - url: "{{ _.base_url }}/departments"
+            name: Get All Departments
+            meta:
+              id: req_8035b6af769f419eaa576e1b903a6b13
+              created: 1740873600000
+              modified: 1779826700564
+              isPrivate: false
+              description: |-
+                Obtiene la lista de todos los departamentos disponibles.
+
+                ## Respuesta exitosa (200)
+                ```json
+                {
+                  "success": true,
+                  "data": {
+                    "departments": [
+                      "AMAZONAS",
+                      "ANTIOQUIA",
+                      "ARAUCA",
+                      "ATLANTICO",
+                      "BOGOTA D.C.",
+                      "BOLIVAR",
+                      "BOYACA",
+                      "..."
+                    ]
+                  },
+                  "message": "Departamentos obtenidos exitosamente"
+                }
+                ```
+
+                ## Errores posibles
+                - `500` — Error al obtener los departamentos
+              sortKey: -1740873600002
+            method: GET
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/department/ANTIOQUIA"
+            name: Get Victim Count by Department
+            meta:
+              id: req_f88a2cf47a1e44de96fd8b07a3ff10df
+              created: 1740873600000
+              modified: 1777299644620
+              isPrivate: false
+              description: >-
+                Obtiene el conteo total de victimas para un departamento
+                especifico.
+
+
+                ## Path Parameter
+
+                | Parametro | Tipo | Descripcion |
+
+                |-----------|------|-------------|
+
+                | `:department_name` | string | Nombre del departamento |
+
+
+                ## Respuesta exitosa (200)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": {
+                    "department_name": "ANTIOQUIA",
+                    "total_victims": 1250000
+                  },
+                  "message": "Conteo de victimas obtenido exitosamente"
+                }
+
+                ```
+
+
+                ## Errores posibles
+
+                - `400` — El nombre del departamento es requerido
+
+                - `404` — Departamento no encontrado
+
+                - `500` — Error al obtener el conteo de victimas por
+                departamento
+              sortKey: -1740873600001
+            method: GET
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Victims
+        meta:
+          id: fld_6ca27650d722442387e3359d5aca7e00
+          created: 1740873600000
+          modified: 1777998828963
+          sortKey: -1777070280380
+          description: Endpoints para creacion y busqueda de victimas. La busqueda retorna
+            el registro completo de la victima por numero de documento.
+        children:
+          - url: "{{ _.base_url }}/victims"
+            name: Create Victim
+            meta:
+              id: req_233a9100ebe84d2aa376855b02a9212a
+              created: 1740873600000
+              modified: 1777299644400
+              isPrivate: false
+              description: >-
+                Crea un nuevo registro de victima.
+
+
+                ## Campos requeridos
+
+                - `person_id` (string) — ID de persona
+
+                - `document` (string) — Numero de documento
+
+
+                ## Campos opcionales
+
+                Todos los demas campos son opcionales (nullable strings). Ver
+                body de ejemplo.
+
+
+                ## Respuesta exitosa (201)
+
+                ```json
+
+                {
+                  "success": true,
+                  "message": "Victima creada exitosamente"
+                }
+
+                ```
+
+
+                ## Errores posibles
+
+                - `400` — Datos de entrada invalidos: {detalle}
+
+                - `500` — Error al crear la victima
+              sortKey: -1740873600001
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "person_id": "123456",
+                  "document": "1234567890",
+                  "origin": "RUV",
+                  "source": "SIPOD",
+                  "program": "Atencion",
+                  "household_id": "HH-001",
+                  "document_type": "CC",
+                  "first_name": "Juan",
+                  "middle_name": "Carlos",
+                  "first_surname": "Perez",
+                  "second_surname": "Garcia",
+                  "birth_date": "15/01/1990",
+                  "document_issuance": "Bogota",
+                  "document_issuance_date": "20/03/2010",
+                  "ethnic_group": "NINGUNO",
+                  "gender": "MASCULINO",
+                  "incident_type": "Desplazamiento",
+                  "incident": "Desplazamiento forzado",
+                  "occurrence_date": "10/06/2015",
+                  "occurrence_municipality_code": "05001",
+                  "occurrence_zone": "URBANA",
+                  "occurrence_location": "Centro",
+                  "presumed_actor": "Desconocido",
+                  "presumed_victimizer": "Grupo armado",
+                  "report_date": "01/07/2015",
+                  "population_type": "DESPLAZADO",
+                  "victim_type": "INDIVIDUAL",
+                  "country": "COLOMBIA",
+                  "city": "MEDELLIN",
+                  "residence_municipality_code": "05001",
+                  "residence_zone": "URBANA",
+                  "residence_location": "Barrio Centro",
+                  "address": "Calle 10 # 20-30",
+                  "landline_phone": "6041234567",
+                  "mobile_phone": "3001234567",
+                  "email": "juan.perez@ejemplo.com",
+                  "assessment_date": "01/08/2015",
+                  "victim_status": "INCLUIDO",
+                  "full_name": "JUAN CARLOS PEREZ GARCIA",
+                  "claim_id": "CLM-001",
+                  "supervisor_id": "SUP-001",
+                  "displacement_type": "INDIVIDUAL",
+                  "registry": "RUV-2015-001",
+                  "document_validity": "VIGENTE",
+                  "person_ref": "REF-001",
+                  "relationship": "TITULAR",
+                  "declaration_code": "DEC-2015-001",
+                  "arrival_code": "ARR-2015-001",
+                  "incident_code": "INC-2015-001",
+                  "disability": "NINGUNA",
+                  "disability_description": null,
+                  "fud_sheet": "FUD-001",
+                  "afflictions": "Desplazamiento forzado"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/victims/"
+            name: Search Victim by Document
+            meta:
+              id: req_d14ca808617b41a187f8921aa8356d9b
+              created: 1740873600000
+              modified: 1777299644582
+              isPrivate: false
+              description: >-
+                Busca una victima por su numero de documento.
+
+
+                ## Path Parameter
+
+                | Parametro | Tipo | Descripcion |
+
+                |-----------|------|-------------|
+
+                | `:document_number` | string | Numero de documento de la
+                victima |
+
+
+                ## Respuesta exitosa (200)
+
+                Retorna el registro completo de la victima con los 47 campos.
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": {
+                    "person_id": "123456",
+                    "document": "1234567890",
+                    "first_name": "Juan",
+                    "first_surname": "Perez",
+                    "...demas campos...": "..."
+                  },
+                  "message": "Victima encontrada exitosamente"
+                }
+
+                ```
+
+
+                ## Errores posibles
+
+                - `400` — El numero de documento es requerido
+
+                - `404` — Victima no encontrada
+
+                - `500` — Error al buscar la victima
+              sortKey: -1740873600000
+            method: GET
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Goals
+        meta:
+          id: fld_bc8678e89d6346388bbb779192c547c9
+          created: 1740873600000
+          modified: 1777998828963
+          sortKey: -1777070280430
+          description: Endpoints para gestion de metas de atencion. Cada meta esta
+            asociada a un usuario y tiene un rango de fechas.
+        children:
+          - url: "{{ _.base_url }}/goal"
+            name: Create Goal
+            meta:
+              id: req_16a59473277e4a6cbc1b665fcd7362ba
+              created: 1740873600000
+              modified: 1777299644389
+              isPrivate: false
+              description: |-
+                Crea una nueva meta de atencion.
+
+                ## Campos (todos requeridos)
+                | Campo | Tipo | Descripcion |
+                |-------|------|-------------|
+                | `goal_title` | string | Titulo de la meta |
+                | `limit` | int | Numero objetivo de tickets |
+                | `start_date` | string | Fecha de inicio (YYYY-MM-DD) |
+                | `end_date` | string | Fecha de fin (YYYY-MM-DD) |
+                | `user_id` | int | ID del usuario asignado |
+
+                ## Respuesta exitosa (201)
+                ```json
+                {
+                  "success": true,
+                  "message": "Meta creada exitosamente"
+                }
+                ```
+
+                ## Errores posibles
+                - `400` — Datos de entrada invalidos: {detalle}
+                - `500` — Error al crear la meta
+              sortKey: -1740873600001
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "goal_title": "Meta mensual de atencion",
+                  "limit": 100,
+                  "start_date": "2026-03-01",
+                  "end_date": "2026-03-31",
+                  "user_id": 1
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/goal/1"
+            name: Get Goal by User IDq
+            meta:
+              id: req_7881664a6f1d454491df60f18251002b
+              created: 1740873600000
+              modified: 1779397261001
+              isPrivate: false
+              description: |-
+                Obtiene la meta de un usuario especifico.
+
+                ## Path Parameter
+                | Parametro | Tipo | Descripcion |
+                |-----------|------|-------------|
+                | `:id` | string | ID del usuario |
+
+                ## Respuesta exitosa (200)
+                ```json
+                {
+                  "success": true,
+                  "data": {
+                    "goal_id": 1,
+                    "goal_title": "Meta mensual de atencion",
+                    "user_id": 1,
+                    "total_tickets": 45
+                  },
+                  "message": "Meta obtenida exitosamente"
+                }
+                ```
+
+                ## Errores posibles
+                - `400` — El id del usuario es requerido
+                - `404` — Meta no encontrada
+                - `500` — Error al obtener la meta
+              sortKey: -1740873600002
+            method: GET
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Tickets
+        meta:
+          id: fld_e29d07df3573415bb5fcdaaee76d7a09
+          created: 1740873600000
+          modified: 1777998828963
+          sortKey: -1777070280230
+          description: Endpoints para gestion de tickets de atencion. El user_id se extrae
+            automaticamente del JWT al crear un ticket.
+        children:
+          - url: "{{ _.base_url }}/ticket"
+            name: Create Ticket
+            meta:
+              id: req_cc9e9421a096419fac3e6ab9b638491b
+              created: 1740873600000
+              modified: 1777299644574
+              isPrivate: false
+              description: >-
+                Crea un nuevo ticket de atencion. El `user_id` se obtiene
+                automaticamente del JWT.
+
+
+                ## Campos (todos requeridos)
+
+                | Campo | Tipo | Descripcion |
+
+                |-------|------|-------------|
+
+                | `ticket_id` | int | ID del ticket |
+
+                | `title` | string | Titulo del ticket |
+
+                | `content` | string | Contenido/descripcion |
+
+                | `keywords` | string | Palabras clave separadas por coma |
+
+                | `document_number` | string | Documento de la victima atendida
+                |
+
+
+                ## Respuesta exitosa (201)
+
+                ```json
+
+                {
+                  "success": true,
+                  "message": "Ticket creado exitosamente"
+                }
+
+                ```
+
+
+                ## Errores posibles
+
+                - `400` — Datos de entrada invalidos: {detalle}
+
+                - `401` — ID de usuario no encontrado en el contexto
+
+                - `500` — Error al crear el ticket
+              sortKey: -1740873600004
+            method: POST
+            body:
+              mimeType: application/json
+              text: >-
+                {
+                  "ticket_id": 1,
+                  "title": "Atencion inicial",
+                  "content": "Se realizo atencion inicial al usuario con orientacion sobre rutas de atencion",
+                  "keywords": "atencion,inicial,orientacion,victima",
+                  "document_number": "1234567890"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/ticket/all"
+            name: Get All Tickets (Paginated)
+            meta:
+              id: req_e35748ca7e884d8cbcff2c562636f9ab
+              created: 1740873600000
+              modified: 1777299644599
+              isPrivate: false
+              description: |-
+                Obtiene todos los tickets con paginacion.
+
+                ## Query Parameters
+                | Parametro | Tipo | Default | Descripcion |
+                |-----------|------|---------|-------------|
+                | `page` | int | 1 | Numero de pagina (>= 1) |
+                | `pageSize` | int | 10 | Registros por pagina (>= 1) |
+
+                ## Respuesta exitosa (200)
+                ```json
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "ticket_id": 1,
+                      "title": "Atencion inicial",
+                      "content": "Descripcion...",
+                      "keywords": "atencion,inicial",
+                      "document_number": "1234567890",
+                      "user_id": 1,
+                      "date_time": "2026-03-02T10:30:00Z"
+                    }
+                  ],
+                  "message": "Tickets obtenidos exitosamente"
+                }
+                ```
+
+                ## Errores posibles
+                - `400` — Parametro de pagina invalido
+                - `400` — Parametro de tamano de pagina invalido
+                - `500` — Error al obtener los tickets
+              sortKey: -1740873600003
+            method: GET
+            parameters:
+              - name: page
+                value: "1"
+                description: "Numero de pagina (default: 1)"
+              - name: pageSize
+                value: "10"
+                description: "Registros por pagina (default: 10)"
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/ticket/1234567890"
+            name: Get Tickets by Document
+            meta:
+              id: req_efe24a9dd72144f8b2b830fe064e5a06
+              created: 1740873600000
+              modified: 1777299644611
+              isPrivate: false
+              description: >-
+                Obtiene los tickets asociados a un numero de documento de
+                victima.
+
+
+                ## Path Parameter
+
+                | Parametro | Tipo | Descripcion |
+
+                |-----------|------|-------------|
+
+                | `:document_number` | string | Numero de documento |
+
+
+                ## Respuesta exitosa (200)
+
+                ```json
+
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "date_time": "2026-03-02T10:30:00Z",
+                      "ticket_id": 1,
+                      "title": "Atencion inicial",
+                      "content": "Descripcion de la atencion..."
+                    }
+                  ],
+                  "message": "Tickets obtenidos exitosamente"
+                }
+
+                ```
+
+
+                ## Errores posibles
+
+                - `400` — El numero de documento es requerido
+
+                - `500` — Error al obtener tickets por documento
+              sortKey: -1740873600001
+            method: GET
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: "{{ _.base_url }}/ticket/attended"
+            name: Get Attended Tickets
+            meta:
+              id: req_f1f298ab928c4f1fae39672d6d1fafe3
+              created: 1740873600000
+              modified: 1777299644616
+              isPrivate: false
+              description: |-
+                Obtiene los tickets atendidos recientemente.
+
+                ## Respuesta exitosa (200)
+                ```json
+                {
+                  "success": true,
+                  "data": [
+                    {
+                      "department_name": "ANTIOQUIA",
+                      "documentos": "1234567890",
+                      "full_name": "JUAN CARLOS PEREZ GARCIA",
+                      "date_time": "2026-03-02T10:30:00Z"
+                    }
+                  ],
+                  "message": "Tickets atendidos obtenidos exitosamente"
+                }
+                ```
+
+                ## Errores posibles
+                - `500` — Error al obtener los tickets atendidos
+              sortKey: -1740873600002
+            method: GET
+            authentication:
+              type: bearer
+              token: "{{ _.token }}"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Orientation_request
+        meta:
+          id: fld_d2be69c4a4704cb9ad9fec5eed2d05c5
+          created: 1777995806944
+          modified: 1777998828963
+          sortKey: -1777070280530
+          description: ""
+        children:
+          - url: http://localhost:8082/api/v1/orientation-requests
+            name: Create New
+            meta:
+              id: req_b1ca0d3c6ac14d9a91eb52b5539955dd
+              created: 1777995841360
+              modified: 1778007541856
+              isPrivate: false
+              description: ""
+              sortKey: -1777995841760
+            method: POST
+            body:
+              mimeType: application/json
+              text: >2
+                  {
+                    "user_id": 1,
+                    "request_type_id": 1,
+                    "description": "Quiero orientación sobre un trámite y los pasos a seguir.",
+                    "attention_type": "personalizada",
+                    "preferred_channel_id": 1,
+                    "availabilities": [
+                      {
+                        "day_of_week": "lunes",
+                        "time_range": "09:00-10:00"
+                      }
+                    ],
+                    "contact": {
+                      "use_existing": false,
+                      "full_name": "Ana López",
+                      "email": "ana@ejemplo.com",
+                      "phone": "31478531452",
+                      "address": "Calle Falsa 123"
+                    }
+                  }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQHZpY3RpbWFzLmdvdi5jbyIsInVzZXJfaWQiOjEsImV4cCI6MTc4MDU5OTA4MCwicm9sZSI6ImFkbWluIn0.R65Mi-H-IDrCBM2kxll2oE9m7OZS7Wn9JZ36V9tVNxI
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8082/api/v1/request-types
+            name: Get "request-types"
+            meta:
+              id: req_5215f2be8ba7483cb44c7beae611273f
+              created: 1777996988238
+              modified: 1778007678255
+              isPrivate: false
+              description: ""
+              sortKey: -1777995841460
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQHZpY3RpbWFzLmdvdi5jbyIsInVzZXJfaWQiOjEsImV4cCI6MTc4MDU5OTA4MCwicm9sZSI6ImFkbWluIn0.R65Mi-H-IDrCBM2kxll2oE9m7OZS7Wn9JZ36V9tVNxI
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8082/api/v1/orientation-requests?user_id=1
+            name: Get request by User_id
+            meta:
+              id: req_5dbb7451d9ba4bdbbaf984fb6c97b714
+              created: 1777996996339
+              modified: 1779313937877
+              isPrivate: false
+              description: ""
+              sortKey: -1777995841710
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQHZpY3RpbWFzLmdvdi5jbyIsInVzZXJfaWQiOjEsImV4cCI6MTc4MDU5OTA4MCwicm9sZSI6ImFkbWluIn0.R65Mi-H-IDrCBM2kxll2oE9m7OZS7Wn9JZ36V9tVNxI
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8082/api/v1/orientation-requests/1/status
+            name: Change "Status"
+            meta:
+              id: req_794ac90e960e436b9af1de84ed026ffe
+              created: 1777996998641
+              modified: 1778007623221
+              isPrivate: false
+              description: ""
+              sortKey: -1777995841660
+            method: PATCH
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"status":"pendiente"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQHZpY3RpbWFzLmdvdi5jbyIsInVzZXJfaWQiOjEsImV4cCI6MTc4MDU5OTA4MCwicm9sZSI6ImFkbWluIn0.R65Mi-H-IDrCBM2kxll2oE9m7OZS7Wn9JZ36V9tVNxI
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8082/api/v1/orientation-requests/1
+            name: Get request by ID
+            meta:
+              id: req_a32759d82d934fc385583bb291a28624
+              created: 1777997000650
+              modified: 1778007839857
+              isPrivate: false
+              description: ""
+              sortKey: -1777995841735
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              disabled: false
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQHZpY3RpbWFzLmdvdi5jbyIsInVzZXJfaWQiOjEsImV4cCI6MTc4MDU5OTA4MCwicm9sZSI6ImFkbWluIn0.R65Mi-H-IDrCBM2kxll2oE9m7OZS7Wn9JZ36V9tVNxI
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8082/api/v1/orientation-requests/1
+            name: Change "dates user"
+            meta:
+              id: req_d6caff156523411cbad520470454e1d1
+              created: 1777997002614
+              modified: 1778007657658
+              isPrivate: false
+              description: ""
+              sortKey: -1777995841560
+            method: PUT
+            body:
+              mimeType: application/json
+              text: >-
+                {
+                  "request_type_id": 2,
+                  "description": "Actualizando la descripción para probar el endpoint PUT",
+                  "attention_type": "personalizada",
+                  "preferred_channel_id": 1,
+                  "availabilities": [
+                    {
+                      "day_of_week": "miercoles",
+                      "time_range": "11:00-12:00"
+                    }
+                  ],
+                  "contact": {
+                    "use_existing": false,
+                    "full_name": "Ivan Santiago Quiroga",
+                    "email": "ivan@test.com",
+                    "phone": "3009998877",
+                    "address": "Calle siempre viva 123"
+                  }
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.5.0
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQHZpY3RpbWFzLmdvdi5jbyIsInVzZXJfaWQiOjEsImV4cCI6MTc4MDU5OTA4MCwicm9sZSI6ImFkbWluIn0.R65Mi-H-IDrCBM2kxll2oE9m7OZS7Wn9JZ36V9tVNxI
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+  - name: APE — Endpoints Implementados
+    meta:
+      id: fld_152be8e9748b4cb5b1a0a6fde3363d74
+      created: 1779915000000
+      modified: 1779998750159
+      sortKey: -1779915000000
+      description: ""
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_3a06641b402ae7e6c269789907dc2a58328197f9
+    created: 1777299644672
+    modified: 1777299644672
+environments:
+  name: Base Environment
+  meta:
+    id: env_3a06641b402ae7e6c269789907dc2a58328197f9
+    created: 1777064492604
+    modified: 1780005230460
+    isPrivate: false
+  data:
+    emp_url: http://localhost:8005
+    iam_url: http://localhost:8001
+    kc_url: http://localhost:18080
+    kc_realm: ape
+    kc_client_id: ape-companies-web
+    official_username: official-test
+    official_password: test123
+    company_username: "762663257"
+    company_password: sena12
+    candidate_username: candidate-test
+    candidate_password: test123
+    jr_id: cccccccc-cccc-4ccc-8ccc-cccccccccccc
+    jr_id_company: dddddddd-dddd-4ddd-8ddd-dddddddddddd
+    company_id: aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa
+    company_id_real: 614e37c3-5108-40d5-bfc5-94f97c5477a8
+    experience_id: 4b13385f-ddd9-4bbc-9cdc-341e66bcdd2c
+    competency_id: 81245270-8168-4664-a87b-dc4eaf3b522a
+  subEnvironments:
+    - name: Local Development
+      meta:
+        id: env_14ea07829bc5402bb85d762eadb125ca
+        created: 1740873600000
+        modified: 1777998828963
+        isPrivate: false
+        sortKey: 1740873600000
+      data:
+        base_url: http://localhost:8082/api/v1
+        token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJlbWFpbCI6ImNyaXN0aWFuY2FsYW1iYXNAdGVzdC5jb20iLCJyb2xlIjoiZnVuY2lvbmFyaW8iLCJleHAiOjE5MDAwMDAwMDB9.vuUYyd-5eE15rD31KEcxjbAoiAYecK2w6R7xcsdi5gk
+      color: "#7d69cb"
+    - name: Desarrollo -- Local Docker
+      meta:
+        id: env_74cd9b96f5a0497d96ddfce5072f6591
+        created: 1779474495291
+        modified: 1779800717251
+        isPrivate: false
+        sortKey: 1
+      data:
+        client_id: ape-dev-test
+        employment_url: http://localhost:8005
+        env_label: DEV
+        iam_url: http://localhost:8001
+        keycloak_url: http://localhost:18080
+    - name: Staging -- Pre-produccion
+      meta:
+        id: env_b47fad6f3a5240beb7c735ea3c1bae5b
+        created: 1779474495291
+        modified: 1779800717251
+        isPrivate: false
+        sortKey: 2
+      data:
+        client_id: ape-candidates-web
+        employment_url: https://api.staging.ape.sena.edu.co/employment
+        env_label: STAGING
+        iam_url: https://api.staging.ape.sena.edu.co/iam
+        keycloak_url: https://auth.staging.ape.sena.edu.co
+    - name: Produccion
+      meta:
+        id: env_10381f19b4bd41f7a46c28d8b923c353
+        created: 1779474495292
+        modified: 1779490000029
+        isPrivate: true
+        sortKey: 3
+      data:
+        keycloak_url: https://auth.ape.sena.edu.co
+        iam_url: https://api.ape.sena.edu.co/iam
+        employment_url: https://api.ape.sena.edu.co/employment
+        env_label: PROD
+        client_id: ape-candidates-web
