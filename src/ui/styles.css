@@ -934,3 +934,62 @@ button.ghost:hover {
   color: var(--muted);
   font-style: normal;
 }
+
+
+/* ---------- Sync indicator ---------- */
+
+.sync-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sync-indicator.fresco {
+  color: var(--ok-border);
+  border-color: var(--ok-border);
+  background: var(--ok-bg-soft);
+}
+
+.sync-indicator.stale {
+  color: var(--partial-border);
+  border-color: var(--partial-border);
+  background: var(--partial-bg-soft);
+}
+
+.sync-indicator.pendiente {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: sync-pulse 2s ease-in-out infinite;
+}
+
+@keyframes sync-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+
+.sync-indicator.pausado {
+  color: var(--muted);
+  border-color: var(--border);
+  background: var(--bg);
+  font-style: italic;
+}

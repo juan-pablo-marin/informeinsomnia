@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 export interface ResponsableInputProps {
   endpointId: string;
@@ -16,11 +16,16 @@ const MAX_LEN = 100;
  */
 export function ResponsableInput(props: ResponsableInputProps) {
   const [valor, setValor] = useState(props.value);
+  const enfocadoRef = useRef(false);
 
-  // Si llega un valor distinto desde el padre (ej. sync inicial con el
-  // backend), reflejarlo cuando el campo no está siendo editado.
+  // Si llega un valor distinto desde el padre (por polling o sync
+  // inicial con el backend), reflejarlo SOLO cuando el input no esta
+  // enfocado: evitamos pisar lo que el QA esta escribiendo en este
+  // momento. Cuando se enfoca/desenfoca tomamos la ultima version.
   useEffect(() => {
-    setValor(props.value);
+    if (!enfocadoRef.current) {
+      setValor(props.value);
+    }
   }, [props.value, props.endpointId]);
 
   function commit(siguiente: string) {
@@ -43,7 +48,11 @@ export function ResponsableInput(props: ResponsableInputProps) {
           : 'Asignar responsable'
       }
       onInput={(e) => setValor((e.currentTarget as HTMLInputElement).value)}
+      onFocus={() => {
+        enfocadoRef.current = true;
+      }}
       onBlur={(e) => {
+        enfocadoRef.current = false;
         if (props.disabled) return;
         commit((e.currentTarget as HTMLInputElement).value);
       }}

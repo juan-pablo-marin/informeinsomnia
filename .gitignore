@@ -8,3 +8,7 @@ test-results
 *.log
 .env
 .env.*
+dist-server
+data
+Insomnia_*.yaml
+Insomnia_*.json

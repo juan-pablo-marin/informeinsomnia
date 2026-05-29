@@ -14,6 +14,7 @@ import type {
 import { Welcome } from './Welcome';
 import { Tablero } from './Tablero';
 import { ModoEdicion } from './ModoEdicion';
+import { SyncIndicator } from './SyncIndicator';
 
 interface MensajeUI {
   texto: string;
@@ -67,6 +68,8 @@ export function App() {
   const [puedeEditar, setPuedeEditar] = useState<boolean>(
     () => editKeyRef.current.length > 0,
   );
+  const [ultimaSync, setUltimaSync] = useState<number | null>(null);
+  const [inactivo, setInactivo] = useState(false);
   // Re-verificar al arrancar si hay una clave persistida.
   const verificadaInicialRef = useRef(false);
 
@@ -107,11 +110,131 @@ export function App() {
       setColeccionGuardada(c);
       setEstados(e);
       setResponsables(r);
+      setUltimaSync(Date.now());
     })();
     return () => {
       cancelled = true;
     };
   }, []);
+
+  // Refresco periodico para que los cambios de otros usuarios se vean
+  // sin tener que recargar la pagina. El servidor es la fuente de
+  // verdad: traemos estados, responsables y la coleccion guardada.
+  // Ojo: los cambios locales optimisticos viajan al backend en cada
+  // accion; el polling solo añade los cambios que vienen de OTROS.
+  //
+  // Comportamiento ahorrativo:
+  //  - Pausa cuando la pestaña no esta visible.
+  //  - Pausa cuando no hay actividad (mouse/teclado/scroll/touch) por
+  //    INACTIVITY_MS. Cualquier interaccion del usuario reanuda el
+  //    polling con un refresh inmediato.
+  useEffect(() => {
+    if (!online) return undefined;
+    const POLL_MS = 10_000;
+    const INACTIVITY_MS = 5 * 60_000; // 5 minutos.
+
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let inactivityTimer: ReturnType<typeof setTimeout> | null = null;
+    let pausedByInactivity = false;
+
+    function clearTick() {
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    }
+
+    async function tick() {
+      timer = null;
+      if (cancelled) return;
+      if (pausedByInactivity) return;
+      if (
+        typeof document !== 'undefined' &&
+        document.visibilityState === 'hidden'
+      ) {
+        scheduleNext();
+        return;
+      }
+      try {
+        const [e, r, c] = await Promise.all([
+          remote.loadEstados(),
+          remote.loadResponsables(),
+          remote.loadColeccion(),
+        ]);
+        if (cancelled) return;
+        setEstados(e);
+        setResponsables(r);
+        setColeccionGuardada(c);
+        setUltimaSync(Date.now());
+      } catch {
+        // ignorar; el siguiente tick reintenta.
+      } finally {
+        scheduleNext();
+      }
+    }
+
+    function scheduleNext() {
+      if (cancelled || pausedByInactivity) return;
+      timer = setTimeout(() => {
+        void tick();
+      }, POLL_MS);
+    }
+
+    function onVisibility() {
+      if (document.visibilityState === 'visible') {
+        clearTick();
+        if (!pausedByInactivity) void tick();
+      }
+    }
+
+    function pausarPorInactividad() {
+      if (pausedByInactivity) return;
+      pausedByInactivity = true;
+      setInactivo(true);
+      clearTick();
+    }
+
+    function reanudarPorActividad() {
+      if (pausedByInactivity) {
+        pausedByInactivity = false;
+        setInactivo(false);
+        clearTick();
+        void tick();
+      }
+      resetInactivityTimer();
+    }
+
+    function resetInactivityTimer() {
+      if (inactivityTimer !== null) clearTimeout(inactivityTimer);
+      inactivityTimer = setTimeout(pausarPorInactividad, INACTIVITY_MS);
+    }
+
+    const eventos: ReadonlyArray<keyof DocumentEventMap> = [
+      'mousemove',
+      'mousedown',
+      'keydown',
+      'scroll',
+      'touchstart',
+      'wheel',
+    ];
+    for (const evt of eventos) {
+      document.addEventListener(evt, reanudarPorActividad, { passive: true });
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+    resetInactivityTimer();
+    scheduleNext();
+
+    return () => {
+      cancelled = true;
+      clearTick();
+      if (inactivityTimer !== null) clearTimeout(inactivityTimer);
+      for (const evt of eventos) {
+        document.removeEventListener(evt, reanudarPorActividad);
+      }
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [online]);
 
   async function activarModoEdicion(clave: string): Promise<boolean> {
     const valida = await remote.verifyEditKey(clave);
@@ -301,6 +424,13 @@ export function App() {
           <span class={`net-status ${online ? 'online' : 'offline'}`}>
             {online ? 'Sincronizado con servidor' : 'Solo este navegador'}
           </span>
+          {online && (
+            <SyncIndicator
+              ultimaSync={ultimaSync}
+              intervaloMs={10_000}
+              inactivo={inactivo}
+            />
+          )}
           {coleccion !== null && (
             <>
               <span style={{ color: 'var(--muted)', fontSize: '13px' }}>
