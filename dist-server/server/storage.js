@@ -20,6 +20,7 @@ import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
 const COLECCION_FILE = 'coleccion.json';
 const ESTADOS_FILE = 'estados.json';
+const RESPONSABLES_FILE = 'responsables.json';
 export class Storage {
     opts;
     writeLock = Promise.resolve();
@@ -39,13 +40,23 @@ export class Storage {
         return this.serialize(() => removeIfExists(this.path(COLECCION_FILE)));
     }
     async loadEstados() {
-        return readJsonOr(this.path(ESTADOS_FILE), {}, esEstadosMap);
+        const raw = await readJsonOr(this.path(ESTADOS_FILE), {}, esEstadosMap);
+        return migrarEstadosProduccionAStaging(raw);
     }
     async saveEstados(estados) {
         return this.serialize(() => writeAtomic(this.path(ESTADOS_FILE), JSON.stringify(estados)));
     }
     async clearEstados() {
         return this.serialize(() => removeIfExists(this.path(ESTADOS_FILE)));
+    }
+    async loadResponsables() {
+        return readJsonOr(this.path(RESPONSABLES_FILE), {}, esResponsablesMap);
+    }
+    async saveResponsables(responsables) {
+        return this.serialize(() => writeAtomic(this.path(RESPONSABLES_FILE), JSON.stringify(responsables)));
+    }
+    async clearResponsables() {
+        return this.serialize(() => removeIfExists(this.path(RESPONSABLES_FILE)));
     }
     path(file) {
         return path.join(this.opts.dataDir, file);
@@ -113,5 +124,36 @@ function esColeccion(v) {
 }
 function esEstadosMap(v) {
     return !!v && typeof v === 'object' && !Array.isArray(v);
+}
+function esResponsablesMap(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v))
+        return false;
+    for (const value of Object.values(v)) {
+        if (typeof value !== 'string')
+            return false;
+    }
+    return true;
+}
+/**
+ * Old payloads used `produccion` instead of `staging`. We rename the
+ * environment in-flight so the API always emits the new literal.
+ */
+function migrarEstadosProduccionAStaging(map) {
+    const result = {};
+    for (const [key, entrada] of Object.entries(map)) {
+        if (!entrada || typeof entrada !== 'object')
+            continue;
+        const env = entrada.environment;
+        if (env === 'produccion') {
+            const newKey = key.endsWith('::produccion')
+                ? `${key.slice(0, -'::produccion'.length)}::staging`
+                : key;
+            result[newKey] = { ...entrada, environment: 'staging' };
+        }
+        else {
+            result[key] = entrada;
+        }
+    }
+    return result;
 }
 //# sourceMappingURL=storage.js.map

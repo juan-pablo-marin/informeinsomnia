@@ -993,3 +993,396 @@ button.ghost:hover {
   background: var(--bg);
   font-style: italic;
 }
+
+
+/* =================================================================
+   RESPONSIVE: Mobile layout
+   ================================================================= */
+
+/* Tablet / small desktop (<= 900px): chips de carpeta debajo del título */
+@media (max-width: 900px) {
+  .app-header {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .app-header h1 {
+    font-size: 15px;
+  }
+
+  .app-header .actions {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .app-main {
+    padding: 14px;
+  }
+
+  .summary {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .toolbar {
+    gap: 8px;
+  }
+
+  .tree-actions {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  .carpeta-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .carpeta-resumen {
+    width: 100%;
+  }
+
+  .col-responsable {
+    width: 140px;
+  }
+
+  .col-estado {
+    width: 180px;
+  }
+}
+
+/* Mobile (<= 700px): tabla colapsa a tarjetas verticales */
+@media (max-width: 700px) {
+  .app-header h1 {
+    font-size: 14px;
+  }
+
+  .app-main {
+    padding: 12px 8px;
+  }
+
+  /* Botones del header con altura tactil decente */
+  .app-header button,
+  .app-header label.primary {
+    min-height: 36px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .tree-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tree-actions button {
+    flex: 1;
+  }
+
+  .summary {
+    flex-direction: column;
+  }
+
+  .summary .group {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Carpeta */
+  .carpeta-body > .carpeta {
+    margin: 6px 6px 6px 14px;
+  }
+
+  .carpeta-header {
+    padding: 10px 12px;
+  }
+
+  /* Tabla -> tarjetas verticales */
+  .endpoint-table,
+  .endpoint-table thead,
+  .endpoint-table tbody,
+  .endpoint-table tr,
+  .endpoint-table th,
+  .endpoint-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Ocultamos las cabeceras pero las dejamos accesibles para lectores */
+  .endpoint-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .endpoint-table tr {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 10px;
+    align-items: start;
+  }
+
+  .endpoint-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .endpoint-table td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  /* Layout de la tarjeta:
+     fila 1: metodo  +  endpoint(nombre+url)
+     fila 2: responsable (full width)
+     fila 3: staging (label + control)
+     fila 4: local (label + control)
+  */
+  .col-metodo {
+    grid-row: 1;
+    grid-column: 1;
+    width: auto !important;
+    align-self: start;
+  }
+
+  .col-endpoint {
+    grid-row: 1;
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .col-endpoint .endpoint-nombre {
+    font-size: 14px;
+  }
+
+  .col-endpoint .url {
+    font-size: 11px;
+  }
+
+  .col-responsable {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100% !important;
+  }
+
+  .col-responsable::before {
+    content: 'Responsable';
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .responsable-input {
+    padding: 10px 12px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+
+  /* Las dos celdas de estado se etiquetan con su entorno */
+  .col-estado {
+    grid-column: 1 / -1;
+    width: 100% !important;
+  }
+
+  .col-estado:nth-of-type(4) {
+    /* 4 = staging (col-metodo, col-endpoint, col-responsable, col-estado) */
+    grid-row: 3;
+  }
+
+  .col-estado:nth-of-type(5) {
+    /* 5 = local */
+    grid-row: 4;
+  }
+
+  .col-estado:nth-of-type(4)::before {
+    content: 'Staging';
+  }
+
+  .col-estado:nth-of-type(5)::before {
+    content: 'Local';
+  }
+
+  .col-estado::before {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  /* Botones de estado mas grandes en movil */
+  .estado-control {
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .estado-btn {
+    padding: 10px 8px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  /* Modo edicion popover ocupa todo el ancho */
+  .modo-edicion {
+    position: static;
+  }
+
+  .modo-edicion-popover {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    top: 64px;
+    width: auto;
+    max-width: none;
+  }
+
+  /* Welcome card ocupa toda la pantalla */
+  .welcome {
+    margin: 16px 4px;
+    padding: 20px 16px;
+    border-radius: 10px;
+  }
+
+  .welcome h2 {
+    font-size: 20px;
+  }
+
+  /* Resume card en una columna */
+  .resume-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .resume-actions {
+    justify-content: center;
+  }
+
+  /* Metricas en una sola columna en movil */
+  .metricas-panel {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  /* Sync indicator y modo edicion mas compactos */
+  .sync-indicator,
+  .net-status {
+    font-size: 11px;
+  }
+}
+
+/* Movil pequeño (<= 380px): apretar margenes finales */
+@media (max-width: 380px) {
+  .app-main {
+    padding: 10px 6px;
+  }
+
+  .endpoint-table tr {
+    padding: 10px 8px;
+    gap: 5px 8px;
+  }
+
+  .method {
+    min-width: 50px;
+    font-size: 10px;
+  }
+}
+
+
+/* ---------- Filtro por estado ---------- */
+
+.filtro-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: -8px 0 16px;
+  font-size: 13px;
+}
+
+.filtro-estado-label {
+  color: var(--muted);
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.filtro-chip {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.filtro-chip:hover {
+  border-color: var(--muted);
+}
+
+.filtro-chip.is-active.ok {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border-color: var(--ok-border);
+}
+
+.filtro-chip.is-active.partial {
+  background: var(--partial-bg);
+  color: var(--partial-fg);
+  border-color: var(--partial-border);
+}
+
+.filtro-chip.is-active.fail {
+  background: var(--fail-bg);
+  color: var(--fail-fg);
+  border-color: var(--fail-border);
+}
+
+.filtro-chip.is-active.neutral {
+  background: var(--neutral);
+  color: #ffffff;
+  border-color: var(--neutral);
+}
+
+.filtro-clear {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+@media (max-width: 700px) {
+  .filtro-estado {
+    margin: 0 0 12px;
+  }
+
+  .filtro-chip {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+}

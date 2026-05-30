@@ -27,6 +27,23 @@ export interface TableroProps {
   onChangeResponsable: (endpointId: string, nombre: string) => void;
 }
 
+/**
+ * Estados que el usuario puede seleccionar en el filtro. `sin` representa
+ * "endpoint sin estado registrado en ninguno de los dos entornos".
+ */
+type EstadoFiltro = Estado | 'sin';
+
+const FILTROS_ESTADO: ReadonlyArray<{
+  key: EstadoFiltro;
+  label: string;
+  className: string;
+}> = [
+  { key: 'funcionando', label: 'OK', className: 'ok' },
+  { key: 'parcial', label: 'Parcial', className: 'partial' },
+  { key: 'fallando', label: 'Falla', className: 'fail' },
+  { key: 'sin', label: 'Sin estado', className: 'neutral' },
+];
+
 // ---------------------------------------------------------------------------
 // Helpers de árbol
 // ---------------------------------------------------------------------------
@@ -48,7 +65,7 @@ function recolectarRutas(
   return out;
 }
 
-function endpointCoincide(
+function endpointCoincideTexto(
   e: Endpoint,
   q: string,
   responsables: ResponsablesMap,
@@ -62,14 +79,56 @@ function endpointCoincide(
   return false;
 }
 
+/**
+ * Devuelve `true` si el endpoint cumple con los filtros de estado
+ * seleccionados. Un set vacio significa "no filtrar". Un endpoint pasa
+ * si **al menos uno** de sus dos entornos (staging/local) cae en el set.
+ * El estado `sin` aplica cuando ese entorno no tiene entrada.
+ */
+function endpointCoincideEstado(
+  e: Endpoint,
+  estados: EstadosMap,
+  filtro: ReadonlySet<EstadoFiltro>,
+): boolean {
+  if (filtro.size === 0) return true;
+  for (const env of ['staging', 'local'] as const) {
+    const entrada = estados[keyOf(e.endpointId, env)];
+    const estadoActual: EstadoFiltro =
+      entrada === undefined ? 'sin' : entrada.status;
+    if (filtro.has(estadoActual)) return true;
+  }
+  return false;
+}
+
+function endpointCoincide(
+  e: Endpoint,
+  q: string,
+  responsables: ResponsablesMap,
+  estados: EstadosMap,
+  filtroEstado: ReadonlySet<EstadoFiltro>,
+): boolean {
+  if (!endpointCoincideTexto(e, q, responsables)) return false;
+  if (!endpointCoincideEstado(e, estados, filtroEstado)) return false;
+  return true;
+}
+
 function carpetaTieneCoincidencias(
   c: CarpetaArbol,
   q: string,
   responsables: ResponsablesMap,
+  estados: EstadosMap,
+  filtroEstado: ReadonlySet<EstadoFiltro>,
 ): boolean {
-  if (q.length === 0) return true;
-  if (c.endpoints.some((e) => endpointCoincide(e, q, responsables))) return true;
-  return c.hijos.some((h) => carpetaTieneCoincidencias(h, q, responsables));
+  if (q.length === 0 && filtroEstado.size === 0) return true;
+  if (
+    c.endpoints.some((e) =>
+      endpointCoincide(e, q, responsables, estados, filtroEstado),
+    )
+  )
+    return true;
+  return c.hijos.some((h) =>
+    carpetaTieneCoincidencias(h, q, responsables, estados, filtroEstado),
+  );
 }
 
 function contarResumen(
@@ -111,20 +170,20 @@ function aplanarEndpoints(c: CarpetaArbol, out: Endpoint[] = []): Endpoint[] {
   return out;
 }
 
-/**
- * Aplana solo los endpoints que coinciden con el filtro de búsqueda.
- * Cuando `q.length === 0` devuelve todos los endpoints recursivos.
- */
 function aplanarEndpointsFiltrados(
   c: CarpetaArbol,
   q: string,
   responsables: ResponsablesMap,
+  estados: EstadosMap,
+  filtroEstado: ReadonlySet<EstadoFiltro>,
   out: Endpoint[] = [],
 ): Endpoint[] {
   for (const e of c.endpoints) {
-    if (endpointCoincide(e, q, responsables)) out.push(e);
+    if (endpointCoincide(e, q, responsables, estados, filtroEstado)) out.push(e);
   }
-  for (const h of c.hijos) aplanarEndpointsFiltrados(h, q, responsables, out);
+  for (const h of c.hijos) {
+    aplanarEndpointsFiltrados(h, q, responsables, estados, filtroEstado, out);
+  }
   return out;
 }
 
@@ -134,6 +193,7 @@ function aplanarEndpointsFiltrados(
 
 export function Tablero(props: TableroProps) {
   const [busqueda, setBusqueda] = useState('');
+  const [filtroEstado, setFiltroEstado] = useState<Set<EstadoFiltro>>(new Set());
   const [colapsadas, setColapsadas] = useState<Set<string>>(new Set());
   const [metricasVisibles, setMetricasVisibles] = useState<Set<string>>(() => {
     if (typeof localStorage === 'undefined') return new Set();
@@ -149,7 +209,7 @@ export function Tablero(props: TableroProps) {
   });
 
   const queryNormal = busqueda.trim().toLowerCase();
-  const enBusqueda = queryNormal.length > 0;
+  const enBusqueda = queryNormal.length > 0 || filtroEstado.size > 0;
 
   const todasLasRutas = useMemo(
     () => recolectarRutas(props.coleccion.carpetas),
@@ -160,10 +220,23 @@ export function Tablero(props: TableroProps) {
     () =>
       enBusqueda
         ? props.coleccion.endpoints.filter((e) =>
-            endpointCoincide(e, queryNormal, props.responsables),
+            endpointCoincide(
+              e,
+              queryNormal,
+              props.responsables,
+              props.estados,
+              filtroEstado,
+            ),
           )
         : props.coleccion.endpoints,
-    [props.coleccion, props.responsables, queryNormal, enBusqueda],
+    [
+      props.coleccion,
+      props.responsables,
+      props.estados,
+      queryNormal,
+      filtroEstado,
+      enBusqueda,
+    ],
   );
 
   const resumenStaging = useMemo(
@@ -194,9 +267,20 @@ export function Tablero(props: TableroProps) {
           JSON.stringify(Array.from(next)),
         );
       } catch {
-        // quota — ignore, the panel state is just UI sugar.
+        // quota — ignore.
       }
     }
+  }
+
+  function toggleFiltroEstado(key: EstadoFiltro) {
+    const next = new Set(filtroEstado);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    setFiltroEstado(next);
+  }
+
+  function limpiarFiltroEstado() {
+    setFiltroEstado(new Set());
   }
 
   function expandirTodo() {
@@ -251,9 +335,36 @@ export function Tablero(props: TableroProps) {
         </div>
       </div>
 
+      <div class="filtro-estado" role="group" aria-label="Filtrar por estado">
+        <span class="filtro-estado-label">Estado:</span>
+        {FILTROS_ESTADO.map((opt) => {
+          const activo = filtroEstado.has(opt.key);
+          return (
+            <button
+              key={opt.key}
+              type="button"
+              class={`filtro-chip ${opt.className}${activo ? ' is-active' : ''}`}
+              aria-pressed={activo}
+              onClick={() => toggleFiltroEstado(opt.key)}
+            >
+              {opt.label}
+            </button>
+          );
+        })}
+        {filtroEstado.size > 0 && (
+          <button
+            type="button"
+            class="ghost filtro-clear"
+            onClick={limpiarFiltroEstado}
+          >
+            Limpiar
+          </button>
+        )}
+      </div>
+
       {enBusqueda && totalVisible === 0 && (
         <div class="empty">
-          No se encontraron endpoints que coincidan con la busqueda
+          No se encontraron endpoints que coincidan con los filtros aplicados
         </div>
       )}
 
@@ -262,6 +373,7 @@ export function Tablero(props: TableroProps) {
         prefijo={[]}
         nivel={0}
         busqueda={queryNormal}
+        filtroEstado={filtroEstado}
         colapsadas={colapsadas}
         toggleCarpeta={toggleCarpeta}
         metricasVisibles={metricasVisibles}
@@ -285,6 +397,7 @@ interface CarpetaNodoProps {
   prefijo: string[];
   nivel: number;
   busqueda: string;
+  filtroEstado: ReadonlySet<EstadoFiltro>;
   colapsadas: Set<string>;
   toggleCarpeta: (rutaKey: string) => void;
   metricasVisibles: Set<string>;
@@ -301,26 +414,46 @@ interface CarpetaNodoProps {
 }
 
 function CarpetaNodo(props: CarpetaNodoProps) {
-  const { carpeta, prefijo, nivel, busqueda } = props;
+  const { carpeta, prefijo, nivel, busqueda, filtroEstado } = props;
   const esRaiz = carpeta.nombre === '';
   const ruta = esRaiz ? prefijo : [...prefijo, carpeta.nombre];
   const rutaKey = ruta.join(' / ');
 
-  if (!carpetaTieneCoincidencias(carpeta, busqueda, props.responsables))
+  if (
+    !carpetaTieneCoincidencias(
+      carpeta,
+      busqueda,
+      props.responsables,
+      props.estados,
+      filtroEstado,
+    )
+  )
     return null;
 
-  const enBusqueda = busqueda.length > 0;
+  const enBusqueda = busqueda.length > 0 || filtroEstado.size > 0;
   const expandida = enBusqueda || !props.colapsadas.has(rutaKey);
 
   const endpointsDirectos = enBusqueda
     ? carpeta.endpoints.filter((e) =>
-        endpointCoincide(e, busqueda, props.responsables),
+        endpointCoincide(
+          e,
+          busqueda,
+          props.responsables,
+          props.estados,
+          filtroEstado,
+        ),
       )
     : carpeta.endpoints;
 
   const hijosVisibles = enBusqueda
     ? carpeta.hijos.filter((h) =>
-        carpetaTieneCoincidencias(h, busqueda, props.responsables),
+        carpetaTieneCoincidencias(
+          h,
+          busqueda,
+          props.responsables,
+          props.estados,
+          filtroEstado,
+        ),
       )
     : carpeta.hijos;
 
@@ -349,6 +482,7 @@ function CarpetaNodo(props: CarpetaNodoProps) {
             prefijo={ruta}
             nivel={0}
             busqueda={busqueda}
+            filtroEstado={filtroEstado}
             colapsadas={props.colapsadas}
             toggleCarpeta={props.toggleCarpeta}
             metricasVisibles={props.metricasVisibles}
@@ -366,12 +500,14 @@ function CarpetaNodo(props: CarpetaNodoProps) {
 
   const totalRecursivo = totalEndpointsRecursivo(carpeta);
   const completa = carpetaCompletaRecursiva(carpeta, props.estados);
-  // Cuando hay un filtro activo, las metricas (chips + panel) cuentan
-  // solo los endpoints que coinciden. Sin filtro, los recursivos
-  // completos. Asi el QA puede aislar a un responsable y ver su
-  // progreso en cada carpeta.
   const endpointsParaMetricas = enBusqueda
-    ? aplanarEndpointsFiltrados(carpeta, busqueda, props.responsables)
+    ? aplanarEndpointsFiltrados(
+        carpeta,
+        busqueda,
+        props.responsables,
+        props.estados,
+        filtroEstado,
+      )
     : aplanarEndpoints(carpeta);
   const totalParaMetricas = endpointsParaMetricas.length;
   const resumenStaging = contarResumen(
@@ -435,6 +571,7 @@ function CarpetaNodo(props: CarpetaNodoProps) {
               prefijo={ruta}
               nivel={nivel + 1}
               busqueda={busqueda}
+              filtroEstado={filtroEstado}
               colapsadas={props.colapsadas}
               toggleCarpeta={props.toggleCarpeta}
               metricasVisibles={props.metricasVisibles}

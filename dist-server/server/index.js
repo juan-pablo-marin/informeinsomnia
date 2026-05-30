@@ -14,7 +14,14 @@ const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const PORT = Number(process.env['PORT'] ?? 9091);
 const DATA_DIR = process.env['DATA_DIR'] ?? path.resolve(__dirname, '../data');
 const STATIC_DIR = process.env['STATIC_DIR'] ?? path.resolve(__dirname, '../dist');
-const ENTORNOS = ['produccion', 'local'];
+const EDIT_KEY = process.env['EDIT_KEY'] ?? 'ApeSena123';
+const ENTORNOS = ['staging', 'local'];
+/** Aliases accepted on input for backward compatibility. */
+const ENTORNO_ALIASES = {
+    staging: 'staging',
+    local: 'local',
+    produccion: 'staging',
+};
 const ESTADOS_VALIDOS = [
     'funcionando',
     'fallando',
@@ -28,12 +35,40 @@ async function main() {
     app.get('/api/health', (_req, res) => {
         res.json({ ok: true });
     });
+    // Middleware: only allow write operations when a valid edit key is
+    // supplied. The key may travel either as `X-Edit-Key` header (used by
+    // the SPA) or as a JSON `_editKey` field on the body (fallback for
+    // tooling like curl). Read endpoints stay public.
+    function requireEditKey(req, res, next) {
+        const headerKey = req.header('x-edit-key');
+        const bodyKey = req.body && typeof req.body === 'object'
+            ? req.body._editKey
+            : undefined;
+        const provided = headerKey ?? (typeof bodyKey === 'string' ? bodyKey : '');
+        if (provided === EDIT_KEY && EDIT_KEY.length > 0) {
+            next();
+            return;
+        }
+        res.status(401).json({ error: 'Edit key required' });
+    }
+    // Auth probe: clients call this once to validate the key. Returns
+    // 200 on success and 401 on failure; nothing is stored server-side
+    // because the key itself is the credential carried per request.
+    app.post('/api/auth', (req, res) => {
+        const body = (req.body ?? {});
+        const key = typeof body.key === 'string' ? body.key : '';
+        if (key === EDIT_KEY && EDIT_KEY.length > 0) {
+            res.json({ ok: true });
+            return;
+        }
+        res.status(401).json({ error: 'Invalid key' });
+    });
     // ----- Coleccion -----
     app.get('/api/coleccion', async (_req, res) => {
         const coleccion = await storage.loadColeccion();
         res.json({ coleccion });
     });
-    app.put('/api/coleccion', async (req, res) => {
+    app.put('/api/coleccion', requireEditKey, async (req, res) => {
         const body = req.body;
         if (!body || typeof body !== 'object') {
             res.status(400).json({ error: 'Body must be a Coleccion object' });
@@ -44,7 +79,7 @@ async function main() {
         await storage.saveColeccion(body);
         res.status(204).end();
     });
-    app.delete('/api/coleccion', async (_req, res) => {
+    app.delete('/api/coleccion', requireEditKey, async (_req, res) => {
         await storage.clearColeccion();
         res.status(204).end();
     });
@@ -53,14 +88,15 @@ async function main() {
         const estados = await storage.loadEstados();
         res.json({ estados });
     });
-    app.put('/api/estados/:endpointId/:env', async (req, res) => {
+    app.put('/api/estados/:endpointId/:env', requireEditKey, async (req, res) => {
         const endpointId = String(req.params['endpointId'] ?? '');
-        const env = String(req.params['env'] ?? '');
+        const rawEnv = String(req.params['env'] ?? '').toLowerCase();
         if (!endpointId) {
             res.status(400).json({ error: 'endpointId required' });
             return;
         }
-        if (!ENTORNOS.includes(env)) {
+        const env = ENTORNO_ALIASES[rawEnv];
+        if (!env) {
             res.status(400).json({ error: `env must be one of ${ENTORNOS.join(', ')}` });
             return;
         }
@@ -91,10 +127,11 @@ async function main() {
         await storage.saveEstados(next);
         res.json({ estados: next });
     });
-    app.delete('/api/estados/:endpointId/:env', async (req, res) => {
+    app.delete('/api/estados/:endpointId/:env', requireEditKey, async (req, res) => {
         const endpointId = String(req.params['endpointId'] ?? '');
-        const env = String(req.params['env'] ?? '');
-        if (!endpointId || !ENTORNOS.includes(env)) {
+        const rawEnv = String(req.params['env'] ?? '').toLowerCase();
+        const env = ENTORNO_ALIASES[rawEnv];
+        if (!endpointId || !env) {
             res.status(400).json({ error: 'invalid endpointId or env' });
             return;
         }
@@ -109,9 +146,51 @@ async function main() {
         await storage.saveEstados(next);
         res.json({ estados: next });
     });
-    app.delete('/api/estados', async (_req, res) => {
+    app.delete('/api/estados', requireEditKey, async (_req, res) => {
         await storage.clearEstados();
         res.status(204).end();
+    });
+    // ----- Responsables -----
+    app.get('/api/responsables', async (_req, res) => {
+        const responsables = await storage.loadResponsables();
+        res.json({ responsables });
+    });
+    app.put('/api/responsables/:endpointId', requireEditKey, async (req, res) => {
+        const endpointId = String(req.params['endpointId'] ?? '');
+        if (!endpointId) {
+            res.status(400).json({ error: 'endpointId required' });
+            return;
+        }
+        const body = (req.body ?? {});
+        const nombre = typeof body.nombre === 'string' ? body.nombre.trim() : '';
+        if (nombre.length > 100) {
+            res.status(400).json({ error: 'nombre max length is 100' });
+            return;
+        }
+        const responsables = await storage.loadResponsables();
+        const next = { ...responsables };
+        if (nombre.length === 0)
+            delete next[endpointId];
+        else
+            next[endpointId] = nombre;
+        await storage.saveResponsables(next);
+        res.json({ responsables: next });
+    });
+    app.delete('/api/responsables/:endpointId', requireEditKey, async (req, res) => {
+        const endpointId = String(req.params['endpointId'] ?? '');
+        if (!endpointId) {
+            res.status(400).json({ error: 'endpointId required' });
+            return;
+        }
+        const responsables = await storage.loadResponsables();
+        if (!(endpointId in responsables)) {
+            res.json({ responsables });
+            return;
+        }
+        const next = { ...responsables };
+        delete next[endpointId];
+        await storage.saveResponsables(next);
+        res.json({ responsables: next });
     });
     // ----- Static frontend -----
     // Only serve the static bundle when the dist directory exists. In
