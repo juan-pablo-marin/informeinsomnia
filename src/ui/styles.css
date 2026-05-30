@@ -1386,3 +1386,48 @@ button.ghost:hover {
     min-height: 36px;
   }
 }
+
+
+/* ---------- Carpeta header con boton de metricas inline ---------- */
+
+.carpeta-header-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+}
+
+/* Anular el border-bottom del header anidado: ahora vive en la fila. */
+.carpeta-header-row > .carpeta-header {
+  border-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.metricas-toggle-inline {
+  align-self: stretch;
+  margin: 6px 10px 6px 6px;
+  font-size: 12px;
+  padding: 4px 12px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 700px) {
+  .carpeta-header-row {
+    flex-wrap: wrap;
+  }
+
+  /* En movil el header colapsa a una columna; el toggle queda como
+     una accion mas dentro del area de cabecera. */
+  .carpeta-header-row > .carpeta-header {
+    flex: 1 1 100%;
+  }
+
+  .metricas-toggle-inline {
+    margin: 0 12px 10px;
+    align-self: flex-start;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}

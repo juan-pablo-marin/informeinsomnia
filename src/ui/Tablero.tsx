@@ -524,27 +524,51 @@ function CarpetaNodo(props: CarpetaNodoProps) {
 
   return (
     <section class={`carpeta nivel-${Math.min(nivel, 4)}`}>
-      <button
-        type="button"
-        class="carpeta-header"
-        aria-expanded={expandida}
-        onClick={() => props.toggleCarpeta(rutaKey)}
-      >
-        <span class="carpeta-titulo">
-          <span class="carpeta-toggle">{expandida ? '▾' : '▸'}</span>{' '}
-          <span class="carpeta-nombre">{carpeta.nombre}</span>{' '}
-          <span class="carpeta-conteo">
-            {enBusqueda
-              ? `(${totalParaMetricas} de ${totalRecursivo})`
-              : `(${totalRecursivo})`}
+      <div class="carpeta-header-row">
+        <button
+          type="button"
+          class="carpeta-header"
+          aria-expanded={expandida}
+          onClick={() => props.toggleCarpeta(rutaKey)}
+        >
+          <span class="carpeta-titulo">
+            <span class="carpeta-toggle">{expandida ? '▾' : '▸'}</span>{' '}
+            <span class="carpeta-nombre">{carpeta.nombre}</span>{' '}
+            <span class="carpeta-conteo">
+              {enBusqueda
+                ? `(${totalParaMetricas} de ${totalRecursivo})`
+                : `(${totalRecursivo})`}
+            </span>
           </span>
-        </span>
-        <span class="carpeta-resumen">
-          <ResumenChips label="Staging" resumen={resumenStaging} />
-          <ResumenChips label="Local" resumen={resumenLocal} />
-          {completa && <span class="completo">✓ Completo</span>}
-        </span>
-      </button>
+          <span class="carpeta-resumen">
+            <ResumenChips label="Staging" resumen={resumenStaging} />
+            <ResumenChips label="Local" resumen={resumenLocal} />
+            {completa && <span class="completo">✓ Completo</span>}
+          </span>
+        </button>
+        <button
+          type="button"
+          class="metricas-toggle metricas-toggle-inline"
+          aria-expanded={metricasVisible}
+          aria-label={
+            metricasVisible
+              ? `Ocultar metricas de ${carpeta.nombre}`
+              : `Mostrar metricas de ${carpeta.nombre}`
+          }
+          title={metricasVisible ? 'Ocultar metricas' : 'Mostrar metricas'}
+          onClick={(e) => {
+            e.stopPropagation();
+            // Al activar la vista de metricas, abrir la carpeta para
+            // que el panel sea visible sin un segundo click.
+            if (!expandida && !metricasVisible) {
+              props.toggleCarpeta(rutaKey);
+            }
+            props.toggleMetricas(rutaKey);
+          }}
+        >
+          {metricasVisible ? 'Ocultar metricas' : 'Mostrar metricas'}
+        </button>
+      </div>
       {expandida && (
         <div class="carpeta-body">
           {metricasVisible && (
@@ -583,16 +607,6 @@ function CarpetaNodo(props: CarpetaNodoProps) {
               onChangeResponsable={props.onChangeResponsable}
             />
           ))}
-          <div class="carpeta-footer">
-            <button
-              type="button"
-              class="metricas-toggle"
-              aria-expanded={metricasVisible}
-              onClick={() => props.toggleMetricas(rutaKey)}
-            >
-              {metricasVisible ? 'Ocultar metricas' : 'Mostrar metricas'}
-            </button>
-          </div>
         </div>
       )}
     </section>
